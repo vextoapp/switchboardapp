@@ -20,6 +20,7 @@ import { Route as SqlFormatRouteImport } from './routes/sql-format'
 import { Route as SortRouteImport } from './routes/sort'
 import { Route as SlugifyRouteImport } from './routes/slugify'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ReleasesRouteImport } from './routes/releases'
 import { Route as RegexRouteImport } from './routes/regex'
 import { Route as QrRouteImport } from './routes/qr'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -108,6 +109,11 @@ const SlugifyRoute = SlugifyRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReleasesRoute = ReleasesRouteImport.update({
+  id: '/releases',
+  path: '/releases',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegexRoute = RegexRouteImport.update({
@@ -316,6 +322,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/qr': typeof QrRoute
   '/regex': typeof RegexRoute
+  '/releases': typeof ReleasesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slugify': typeof SlugifyRoute
   '/sort': typeof SortRoute
@@ -363,6 +370,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/qr': typeof QrRoute
   '/regex': typeof RegexRoute
+  '/releases': typeof ReleasesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slugify': typeof SlugifyRoute
   '/sort': typeof SortRoute
@@ -411,6 +419,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/qr': typeof QrRoute
   '/regex': typeof RegexRoute
+  '/releases': typeof ReleasesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slugify': typeof SlugifyRoute
   '/sort': typeof SortRoute
@@ -460,6 +469,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qr'
     | '/regex'
+    | '/releases'
     | '/sitemap.xml'
     | '/slugify'
     | '/sort'
@@ -507,6 +517,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qr'
     | '/regex'
+    | '/releases'
     | '/sitemap.xml'
     | '/slugify'
     | '/sort'
@@ -554,6 +565,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qr'
     | '/regex'
+    | '/releases'
     | '/sitemap.xml'
     | '/slugify'
     | '/sort'
@@ -602,6 +614,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   QrRoute: typeof QrRoute
   RegexRoute: typeof RegexRoute
+  ReleasesRoute: typeof ReleasesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlugifyRoute: typeof SlugifyRoute
   SortRoute: typeof SortRoute
@@ -692,6 +705,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/releases': {
+      id: '/releases'
+      path: '/releases'
+      fullPath: '/releases'
+      preLoaderRoute: typeof ReleasesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/regex': {
@@ -970,6 +990,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   QrRoute: QrRoute,
   RegexRoute: RegexRoute,
+  ReleasesRoute: ReleasesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlugifyRoute: SlugifyRoute,
   SortRoute: SortRoute,
