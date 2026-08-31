@@ -43,6 +43,7 @@ const ROUTES = [
   "/sql-format",
   "/minify",
   "/url-parse",
+  "/releases",
   "/about",
   "/contact",
   "/terms",

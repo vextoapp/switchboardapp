@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, Repeat } from "lucide-react";
+import { APP_VERSION } from "../lib/releases";
 
 type FooterLink = { to: string; label: string };
 
@@ -85,7 +86,11 @@ export function Footer() {
         {/* Bottom row */}
         <div className="mt-10 pt-6 border-t border-border flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
           <span className="sm:flex-1">
-            © {year} Switchboard · Part of{" "}
+            © {year} Switchboard ·{" "}
+            <Link to="/releases" className="hover:text-foreground transition-colors">
+              v{APP_VERSION}
+            </Link>{" "}
+            · Part of{" "}
             <a
               href="https://vexto.app"
               target="_blank"
