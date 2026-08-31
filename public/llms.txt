@@ -1,0 +1,48 @@
+# Switchboard
+
+> Offline-first file converter toolbox. PDF, images, Markdown, HTML, CSV, JSON and more — converted entirely in the browser. No upload, installable as a PWA.
+
+## Pages
+
+- [Home](/): Overview of every converter.
+
+## Tools
+
+- [PDF to Markdown](/pdf-to-markdown): Extract text from PDFs with OCR fallback.
+- [Image Converter](/image-converter): WebP, PNG, JPG batch conversion with resize.
+- [Markdown ↔ HTML](/markdown-html): Two-way Markdown / HTML conversion with preview.
+- [CSV ↔ JSON](/csv-json): Parse and convert tabular data.
+- [JSON ↔ YAML](/json-yaml): Round-trip JSON and YAML.
+- [JSON ↔ TOML](/json-toml): Round-trip JSON and TOML.
+- [XML ↔ JSON](/xml-json): Attribute-aware XML / JSON conversion.
+- [HTML → Markdown](/html-to-markdown): Sanitize HTML to clean Markdown.
+- [JSON → TypeScript](/json-to-ts): Infer TypeScript interfaces from JSON.
+- [cURL → fetch](/curl-to-fetch): Convert curl commands to fetch().
+- [Base64 ↔ Text](/base64): Encode and decode Base64.
+- [JWT Decoder](/jwt): Inspect JWT header and payload, verify HS256.
+- [URL Encoder](/url-encode): Encode and decode URL components.
+- [Hash Generator](/hash): MD5, SHA-1, SHA-256, SHA-384, SHA-512.
+- [UUID / NanoID](/uuid): Generate UUID v4, v7, NanoID, short IDs.
+- [Timestamp](/timestamp): Unix, ISO 8601, human date with timezones.
+- [Color Converter](/color): HEX, RGB, HSL, OKLCH, OKLAB.
+- [QR Code Generator](/qr): Text, URL, WiFi, vCard to PNG or SVG.
+- [Diff Viewer](/diff): Side-by-side text or JSON diff.
+- [Regex Tester](/regex): Live match highlighting and capture groups.
+- [Lorem Ipsum](/lorem): Placeholder text generator.
+- [JSON Formatter](/json-format): Pretty-print, minify, validate JSON.
+- [CSV ↔ XLSX](/csv-xlsx): Round-trip CSV and Excel.
+- [Image → PDF](/image-to-pdf): Combine images into a PDF.
+- [SVG ↔ PNG](/svg-png): Rasterize SVG or optimize SVG markup.
+- [EXIF Viewer](/exif): Inspect or strip photo metadata.
+- [Password Generator](/password): Strong random passwords with entropy meter.
+- [Slugify](/slugify): Clean URL slugs.
+- [Case Converter](/case): camelCase, snake_case, kebab-case and more.
+- [Cron Explainer](/cron): Decode cron expressions and next runs.
+- [Word Counter](/count): Characters, words, lines, reading time.
+- [Markdown Table](/markdown-table): CSV/TSV to Markdown table.
+- [Number Base](/number): Binary, octal, decimal, hex with BigInt.
+- [Line Sorter](/sort): Sort, dedupe, shuffle text lines.
+- [String Escape](/escape): Escape HTML, JS, CSS, regex, SQL, URL.
+- [SQL Formatter](/sql-format): Pretty-print SQL for many dialects.
+- [Minifier](/minify): Minify JS, CSS, HTML.
+- [URL Parser](/url-parse): Decompose, edit query params, rebuild URLs.
