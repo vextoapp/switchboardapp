@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { toast } from "sonner";
 import { Download, Upload, Sparkles, Clipboard, X } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
@@ -81,7 +81,13 @@ function Page() {
   const [margin, setMargin] = useLocalStorageState<number>("sb.md2pdf.margin", 18);
   const [busy, setBusy] = useState(false);
 
-  const previewHtml = useMemo(() => markdownToHtmlForPdf(input, true), [input]);
+  // DOMPurify needs a browser DOM, so the preview renders after mount (it broke server rendering).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const previewHtml = useMemo(
+    () => (mounted ? markdownToHtmlForPdf(input, true) : ""),
+    [mounted, input],
+  );
 
   const generate = async () => {
     if (!input.trim()) {

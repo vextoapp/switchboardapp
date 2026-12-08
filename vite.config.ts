@@ -1,12 +1,31 @@
 // Plain TanStack Start + Nitro build for Cloudflare Pages (replaced Lovable's
 // @lovable.dev/vite-tanstack-config wrapper on 2026-12-08, same as TinyText and Vexto OS).
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 import { VitePWA } from "vite-plugin-pwa";
+
+// quicktype-core (JSON → TypeScript) uses readable-stream, which requires Node's `events`,
+// `buffer` and `process`. In the browser build Vite swaps Node builtins for empty stubs and
+// the tool crashed on load, so point them at the installed browser packages instead.
+// Client only: the Cloudflare server build keeps the real Node APIs.
+const BROWSER_SHIMS: Record<string, string> = {
+  events: `${process.cwd()}/node_modules/events/events.js`,
+  buffer: `${process.cwd()}/node_modules/buffer/index.js`,
+  process: `${process.cwd()}/node_modules/process/browser.js`,
+};
+const browserNodeShims: Plugin = {
+  name: "browser-node-shims",
+  enforce: "pre",
+  resolveId(id) {
+    if (this.environment.name !== "client") return null;
+    const name = id.match(/^(?:node:)?(events|buffer|process)\/?$/)?.[1];
+    return name ? BROWSER_SHIMS[name] : null;
+  },
+};
 
 export default defineConfig(({ command }) => ({
   resolve: {
@@ -22,6 +41,7 @@ export default defineConfig(({ command }) => ({
   },
   server: { host: "::", port: 8080 },
   plugins: [
+    browserNodeShims,
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     // src/server.ts wraps TanStack Start's server entry (friendly SSR error page, security headers).
