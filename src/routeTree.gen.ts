@@ -9,271 +9,56 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as XmlJsonRouteImport } from './routes/xml-json'
-import { Route as UuidRouteImport } from './routes/uuid'
-import { Route as UrlParseRouteImport } from './routes/url-parse'
-import { Route as UrlEncodeRouteImport } from './routes/url-encode'
-import { Route as TimestampRouteImport } from './routes/timestamp'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SvgPngRouteImport } from './routes/svg-png'
-import { Route as SqlFormatRouteImport } from './routes/sql-format'
-import { Route as SortRouteImport } from './routes/sort'
-import { Route as SlugifyRouteImport } from './routes/slugify'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ReleasesRouteImport } from './routes/releases'
-import { Route as RegexRouteImport } from './routes/regex'
-import { Route as QrRouteImport } from './routes/qr'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PdfToMarkdownRouteImport } from './routes/pdf-to-markdown'
-import { Route as PasswordRouteImport } from './routes/password'
-import { Route as NumberRouteImport } from './routes/number'
-import { Route as MinifyRouteImport } from './routes/minify'
-import { Route as MarkdownToPdfRouteImport } from './routes/markdown-to-pdf'
-import { Route as MarkdownTableRouteImport } from './routes/markdown-table'
-import { Route as MarkdownHtmlRouteImport } from './routes/markdown-html'
-import { Route as LoremRouteImport } from './routes/lorem'
-import { Route as JwtRouteImport } from './routes/jwt'
-import { Route as JsonYamlRouteImport } from './routes/json-yaml'
-import { Route as JsonTomlRouteImport } from './routes/json-toml'
-import { Route as JsonToTsRouteImport } from './routes/json-to-ts'
-import { Route as JsonFormatRouteImport } from './routes/json-format'
-import { Route as ImageToPdfRouteImport } from './routes/image-to-pdf'
-import { Route as ImageConverterRouteImport } from './routes/image-converter'
-import { Route as HtmlToMarkdownRouteImport } from './routes/html-to-markdown'
-import { Route as HashRouteImport } from './routes/hash'
-import { Route as ExifRouteImport } from './routes/exif'
-import { Route as EscapeRouteImport } from './routes/escape'
-import { Route as DiffRouteImport } from './routes/diff'
-import { Route as CurlToFetchRouteImport } from './routes/curl-to-fetch'
-import { Route as CsvXlsxRouteImport } from './routes/csv-xlsx'
-import { Route as CsvJsonRouteImport } from './routes/csv-json'
-import { Route as CronRouteImport } from './routes/cron'
-import { Route as CountRouteImport } from './routes/count'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ColorRouteImport } from './routes/color'
-import { Route as CaseRouteImport } from './routes/case'
-import { Route as Base64RouteImport } from './routes/base64'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as Base64RouteImport } from './routes/base64'
+import { Route as CaseRouteImport } from './routes/case'
+import { Route as ColorRouteImport } from './routes/color'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CountRouteImport } from './routes/count'
+import { Route as CronRouteImport } from './routes/cron'
+import { Route as CsvJsonRouteImport } from './routes/csv-json'
+import { Route as CsvXlsxRouteImport } from './routes/csv-xlsx'
+import { Route as CurlToFetchRouteImport } from './routes/curl-to-fetch'
+import { Route as DiffRouteImport } from './routes/diff'
+import { Route as EscapeRouteImport } from './routes/escape'
+import { Route as ExifRouteImport } from './routes/exif'
+import { Route as HashRouteImport } from './routes/hash'
+import { Route as HtmlToMarkdownRouteImport } from './routes/html-to-markdown'
+import { Route as ImageConverterRouteImport } from './routes/image-converter'
+import { Route as ImageToPdfRouteImport } from './routes/image-to-pdf'
+import { Route as JsonFormatRouteImport } from './routes/json-format'
+import { Route as JsonToTsRouteImport } from './routes/json-to-ts'
+import { Route as JsonTomlRouteImport } from './routes/json-toml'
+import { Route as JsonYamlRouteImport } from './routes/json-yaml'
+import { Route as JwtRouteImport } from './routes/jwt'
+import { Route as LoremRouteImport } from './routes/lorem'
+import { Route as MarkdownHtmlRouteImport } from './routes/markdown-html'
+import { Route as MarkdownTableRouteImport } from './routes/markdown-table'
+import { Route as MarkdownToPdfRouteImport } from './routes/markdown-to-pdf'
+import { Route as MinifyRouteImport } from './routes/minify'
+import { Route as NumberRouteImport } from './routes/number'
+import { Route as PasswordRouteImport } from './routes/password'
+import { Route as PdfToMarkdownRouteImport } from './routes/pdf-to-markdown'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as QrRouteImport } from './routes/qr'
+import { Route as RegexRouteImport } from './routes/regex'
+import { Route as ReleasesRouteImport } from './routes/releases'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SlugifyRouteImport } from './routes/slugify'
+import { Route as SortRouteImport } from './routes/sort'
+import { Route as SqlFormatRouteImport } from './routes/sql-format'
+import { Route as SvgPngRouteImport } from './routes/svg-png'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TimestampRouteImport } from './routes/timestamp'
+import { Route as UrlEncodeRouteImport } from './routes/url-encode'
+import { Route as UrlParseRouteImport } from './routes/url-parse'
+import { Route as UuidRouteImport } from './routes/uuid'
+import { Route as XmlJsonRouteImport } from './routes/xml-json'
 
-const XmlJsonRoute = XmlJsonRouteImport.update({
-  id: '/xml-json',
-  path: '/xml-json',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UuidRoute = UuidRouteImport.update({
-  id: '/uuid',
-  path: '/uuid',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UrlParseRoute = UrlParseRouteImport.update({
-  id: '/url-parse',
-  path: '/url-parse',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UrlEncodeRoute = UrlEncodeRouteImport.update({
-  id: '/url-encode',
-  path: '/url-encode',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TimestampRoute = TimestampRouteImport.update({
-  id: '/timestamp',
-  path: '/timestamp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SvgPngRoute = SvgPngRouteImport.update({
-  id: '/svg-png',
-  path: '/svg-png',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SqlFormatRoute = SqlFormatRouteImport.update({
-  id: '/sql-format',
-  path: '/sql-format',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SortRoute = SortRouteImport.update({
-  id: '/sort',
-  path: '/sort',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SlugifyRoute = SlugifyRouteImport.update({
-  id: '/slugify',
-  path: '/slugify',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReleasesRoute = ReleasesRouteImport.update({
-  id: '/releases',
-  path: '/releases',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegexRoute = RegexRouteImport.update({
-  id: '/regex',
-  path: '/regex',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QrRoute = QrRouteImport.update({
-  id: '/qr',
-  path: '/qr',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PdfToMarkdownRoute = PdfToMarkdownRouteImport.update({
-  id: '/pdf-to-markdown',
-  path: '/pdf-to-markdown',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PasswordRoute = PasswordRouteImport.update({
-  id: '/password',
-  path: '/password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NumberRoute = NumberRouteImport.update({
-  id: '/number',
-  path: '/number',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MinifyRoute = MinifyRouteImport.update({
-  id: '/minify',
-  path: '/minify',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarkdownToPdfRoute = MarkdownToPdfRouteImport.update({
-  id: '/markdown-to-pdf',
-  path: '/markdown-to-pdf',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarkdownTableRoute = MarkdownTableRouteImport.update({
-  id: '/markdown-table',
-  path: '/markdown-table',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarkdownHtmlRoute = MarkdownHtmlRouteImport.update({
-  id: '/markdown-html',
-  path: '/markdown-html',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoremRoute = LoremRouteImport.update({
-  id: '/lorem',
-  path: '/lorem',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JwtRoute = JwtRouteImport.update({
-  id: '/jwt',
-  path: '/jwt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JsonYamlRoute = JsonYamlRouteImport.update({
-  id: '/json-yaml',
-  path: '/json-yaml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JsonTomlRoute = JsonTomlRouteImport.update({
-  id: '/json-toml',
-  path: '/json-toml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JsonToTsRoute = JsonToTsRouteImport.update({
-  id: '/json-to-ts',
-  path: '/json-to-ts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JsonFormatRoute = JsonFormatRouteImport.update({
-  id: '/json-format',
-  path: '/json-format',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImageToPdfRoute = ImageToPdfRouteImport.update({
-  id: '/image-to-pdf',
-  path: '/image-to-pdf',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImageConverterRoute = ImageConverterRouteImport.update({
-  id: '/image-converter',
-  path: '/image-converter',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HtmlToMarkdownRoute = HtmlToMarkdownRouteImport.update({
-  id: '/html-to-markdown',
-  path: '/html-to-markdown',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HashRoute = HashRouteImport.update({
-  id: '/hash',
-  path: '/hash',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExifRoute = ExifRouteImport.update({
-  id: '/exif',
-  path: '/exif',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EscapeRoute = EscapeRouteImport.update({
-  id: '/escape',
-  path: '/escape',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DiffRoute = DiffRouteImport.update({
-  id: '/diff',
-  path: '/diff',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CurlToFetchRoute = CurlToFetchRouteImport.update({
-  id: '/curl-to-fetch',
-  path: '/curl-to-fetch',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CsvXlsxRoute = CsvXlsxRouteImport.update({
-  id: '/csv-xlsx',
-  path: '/csv-xlsx',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CsvJsonRoute = CsvJsonRouteImport.update({
-  id: '/csv-json',
-  path: '/csv-json',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CronRoute = CronRouteImport.update({
-  id: '/cron',
-  path: '/cron',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CountRoute = CountRouteImport.update({
-  id: '/count',
-  path: '/count',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ColorRoute = ColorRouteImport.update({
-  id: '/color',
-  path: '/color',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CaseRoute = CaseRouteImport.update({
-  id: '/case',
-  path: '/case',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Base64Route = Base64RouteImport.update({
-  id: '/base64',
-  path: '/base64',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -281,9 +66,224 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const Base64Route = Base64RouteImport.update({
+  id: '/base64',
+  path: '/base64',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseRoute = CaseRouteImport.update({
+  id: '/case',
+  path: '/case',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColorRoute = ColorRouteImport.update({
+  id: '/color',
+  path: '/color',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountRoute = CountRouteImport.update({
+  id: '/count',
+  path: '/count',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CronRoute = CronRouteImport.update({
+  id: '/cron',
+  path: '/cron',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CsvJsonRoute = CsvJsonRouteImport.update({
+  id: '/csv-json',
+  path: '/csv-json',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CsvXlsxRoute = CsvXlsxRouteImport.update({
+  id: '/csv-xlsx',
+  path: '/csv-xlsx',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CurlToFetchRoute = CurlToFetchRouteImport.update({
+  id: '/curl-to-fetch',
+  path: '/curl-to-fetch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiffRoute = DiffRouteImport.update({
+  id: '/diff',
+  path: '/diff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscapeRoute = EscapeRouteImport.update({
+  id: '/escape',
+  path: '/escape',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExifRoute = ExifRouteImport.update({
+  id: '/exif',
+  path: '/exif',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HashRoute = HashRouteImport.update({
+  id: '/hash',
+  path: '/hash',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HtmlToMarkdownRoute = HtmlToMarkdownRouteImport.update({
+  id: '/html-to-markdown',
+  path: '/html-to-markdown',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageConverterRoute = ImageConverterRouteImport.update({
+  id: '/image-converter',
+  path: '/image-converter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageToPdfRoute = ImageToPdfRouteImport.update({
+  id: '/image-to-pdf',
+  path: '/image-to-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JsonFormatRoute = JsonFormatRouteImport.update({
+  id: '/json-format',
+  path: '/json-format',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JsonToTsRoute = JsonToTsRouteImport.update({
+  id: '/json-to-ts',
+  path: '/json-to-ts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JsonTomlRoute = JsonTomlRouteImport.update({
+  id: '/json-toml',
+  path: '/json-toml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JsonYamlRoute = JsonYamlRouteImport.update({
+  id: '/json-yaml',
+  path: '/json-yaml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JwtRoute = JwtRouteImport.update({
+  id: '/jwt',
+  path: '/jwt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoremRoute = LoremRouteImport.update({
+  id: '/lorem',
+  path: '/lorem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarkdownHtmlRoute = MarkdownHtmlRouteImport.update({
+  id: '/markdown-html',
+  path: '/markdown-html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarkdownTableRoute = MarkdownTableRouteImport.update({
+  id: '/markdown-table',
+  path: '/markdown-table',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarkdownToPdfRoute = MarkdownToPdfRouteImport.update({
+  id: '/markdown-to-pdf',
+  path: '/markdown-to-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinifyRoute = MinifyRouteImport.update({
+  id: '/minify',
+  path: '/minify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NumberRoute = NumberRouteImport.update({
+  id: '/number',
+  path: '/number',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasswordRoute = PasswordRouteImport.update({
+  id: '/password',
+  path: '/password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PdfToMarkdownRoute = PdfToMarkdownRouteImport.update({
+  id: '/pdf-to-markdown',
+  path: '/pdf-to-markdown',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QrRoute = QrRouteImport.update({
+  id: '/qr',
+  path: '/qr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegexRoute = RegexRouteImport.update({
+  id: '/regex',
+  path: '/regex',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReleasesRoute = ReleasesRouteImport.update({
+  id: '/releases',
+  path: '/releases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlugifyRoute = SlugifyRouteImport.update({
+  id: '/slugify',
+  path: '/slugify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SortRoute = SortRouteImport.update({
+  id: '/sort',
+  path: '/sort',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SqlFormatRoute = SqlFormatRouteImport.update({
+  id: '/sql-format',
+  path: '/sql-format',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SvgPngRoute = SvgPngRouteImport.update({
+  id: '/svg-png',
+  path: '/svg-png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TimestampRoute = TimestampRouteImport.update({
+  id: '/timestamp',
+  path: '/timestamp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrlEncodeRoute = UrlEncodeRouteImport.update({
+  id: '/url-encode',
+  path: '/url-encode',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrlParseRoute = UrlParseRouteImport.update({
+  id: '/url-parse',
+  path: '/url-parse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UuidRoute = UuidRouteImport.update({
+  id: '/uuid',
+  path: '/uuid',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const XmlJsonRoute = XmlJsonRouteImport.update({
+  id: '/xml-json',
+  path: '/xml-json',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -630,312 +630,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/xml-json': {
-      id: '/xml-json'
-      path: '/xml-json'
-      fullPath: '/xml-json'
-      preLoaderRoute: typeof XmlJsonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/uuid': {
-      id: '/uuid'
-      path: '/uuid'
-      fullPath: '/uuid'
-      preLoaderRoute: typeof UuidRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/url-parse': {
-      id: '/url-parse'
-      path: '/url-parse'
-      fullPath: '/url-parse'
-      preLoaderRoute: typeof UrlParseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/url-encode': {
-      id: '/url-encode'
-      path: '/url-encode'
-      fullPath: '/url-encode'
-      preLoaderRoute: typeof UrlEncodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/timestamp': {
-      id: '/timestamp'
-      path: '/timestamp'
-      fullPath: '/timestamp'
-      preLoaderRoute: typeof TimestampRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/svg-png': {
-      id: '/svg-png'
-      path: '/svg-png'
-      fullPath: '/svg-png'
-      preLoaderRoute: typeof SvgPngRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sql-format': {
-      id: '/sql-format'
-      path: '/sql-format'
-      fullPath: '/sql-format'
-      preLoaderRoute: typeof SqlFormatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sort': {
-      id: '/sort'
-      path: '/sort'
-      fullPath: '/sort'
-      preLoaderRoute: typeof SortRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/slugify': {
-      id: '/slugify'
-      path: '/slugify'
-      fullPath: '/slugify'
-      preLoaderRoute: typeof SlugifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/releases': {
-      id: '/releases'
-      path: '/releases'
-      fullPath: '/releases'
-      preLoaderRoute: typeof ReleasesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/regex': {
-      id: '/regex'
-      path: '/regex'
-      fullPath: '/regex'
-      preLoaderRoute: typeof RegexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/qr': {
-      id: '/qr'
-      path: '/qr'
-      fullPath: '/qr'
-      preLoaderRoute: typeof QrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pdf-to-markdown': {
-      id: '/pdf-to-markdown'
-      path: '/pdf-to-markdown'
-      fullPath: '/pdf-to-markdown'
-      preLoaderRoute: typeof PdfToMarkdownRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/password': {
-      id: '/password'
-      path: '/password'
-      fullPath: '/password'
-      preLoaderRoute: typeof PasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/number': {
-      id: '/number'
-      path: '/number'
-      fullPath: '/number'
-      preLoaderRoute: typeof NumberRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/minify': {
-      id: '/minify'
-      path: '/minify'
-      fullPath: '/minify'
-      preLoaderRoute: typeof MinifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/markdown-to-pdf': {
-      id: '/markdown-to-pdf'
-      path: '/markdown-to-pdf'
-      fullPath: '/markdown-to-pdf'
-      preLoaderRoute: typeof MarkdownToPdfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/markdown-table': {
-      id: '/markdown-table'
-      path: '/markdown-table'
-      fullPath: '/markdown-table'
-      preLoaderRoute: typeof MarkdownTableRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/markdown-html': {
-      id: '/markdown-html'
-      path: '/markdown-html'
-      fullPath: '/markdown-html'
-      preLoaderRoute: typeof MarkdownHtmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lorem': {
-      id: '/lorem'
-      path: '/lorem'
-      fullPath: '/lorem'
-      preLoaderRoute: typeof LoremRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/jwt': {
-      id: '/jwt'
-      path: '/jwt'
-      fullPath: '/jwt'
-      preLoaderRoute: typeof JwtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/json-yaml': {
-      id: '/json-yaml'
-      path: '/json-yaml'
-      fullPath: '/json-yaml'
-      preLoaderRoute: typeof JsonYamlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/json-toml': {
-      id: '/json-toml'
-      path: '/json-toml'
-      fullPath: '/json-toml'
-      preLoaderRoute: typeof JsonTomlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/json-to-ts': {
-      id: '/json-to-ts'
-      path: '/json-to-ts'
-      fullPath: '/json-to-ts'
-      preLoaderRoute: typeof JsonToTsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/json-format': {
-      id: '/json-format'
-      path: '/json-format'
-      fullPath: '/json-format'
-      preLoaderRoute: typeof JsonFormatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/image-to-pdf': {
-      id: '/image-to-pdf'
-      path: '/image-to-pdf'
-      fullPath: '/image-to-pdf'
-      preLoaderRoute: typeof ImageToPdfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/image-converter': {
-      id: '/image-converter'
-      path: '/image-converter'
-      fullPath: '/image-converter'
-      preLoaderRoute: typeof ImageConverterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/html-to-markdown': {
-      id: '/html-to-markdown'
-      path: '/html-to-markdown'
-      fullPath: '/html-to-markdown'
-      preLoaderRoute: typeof HtmlToMarkdownRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hash': {
-      id: '/hash'
-      path: '/hash'
-      fullPath: '/hash'
-      preLoaderRoute: typeof HashRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/exif': {
-      id: '/exif'
-      path: '/exif'
-      fullPath: '/exif'
-      preLoaderRoute: typeof ExifRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/escape': {
-      id: '/escape'
-      path: '/escape'
-      fullPath: '/escape'
-      preLoaderRoute: typeof EscapeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/diff': {
-      id: '/diff'
-      path: '/diff'
-      fullPath: '/diff'
-      preLoaderRoute: typeof DiffRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/curl-to-fetch': {
-      id: '/curl-to-fetch'
-      path: '/curl-to-fetch'
-      fullPath: '/curl-to-fetch'
-      preLoaderRoute: typeof CurlToFetchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/csv-xlsx': {
-      id: '/csv-xlsx'
-      path: '/csv-xlsx'
-      fullPath: '/csv-xlsx'
-      preLoaderRoute: typeof CsvXlsxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/csv-json': {
-      id: '/csv-json'
-      path: '/csv-json'
-      fullPath: '/csv-json'
-      preLoaderRoute: typeof CsvJsonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cron': {
-      id: '/cron'
-      path: '/cron'
-      fullPath: '/cron'
-      preLoaderRoute: typeof CronRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/count': {
-      id: '/count'
-      path: '/count'
-      fullPath: '/count'
-      preLoaderRoute: typeof CountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/color': {
-      id: '/color'
-      path: '/color'
-      fullPath: '/color'
-      preLoaderRoute: typeof ColorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/case': {
-      id: '/case'
-      path: '/case'
-      fullPath: '/case'
-      preLoaderRoute: typeof CaseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/base64': {
-      id: '/base64'
-      path: '/base64'
-      fullPath: '/base64'
-      preLoaderRoute: typeof Base64RouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -945,11 +644,312 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/base64': {
+      id: '/base64'
+      path: '/base64'
+      fullPath: '/base64'
+      preLoaderRoute: typeof Base64RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case': {
+      id: '/case'
+      path: '/case'
+      fullPath: '/case'
+      preLoaderRoute: typeof CaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/color': {
+      id: '/color'
+      path: '/color'
+      fullPath: '/color'
+      preLoaderRoute: typeof ColorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/count': {
+      id: '/count'
+      path: '/count'
+      fullPath: '/count'
+      preLoaderRoute: typeof CountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cron': {
+      id: '/cron'
+      path: '/cron'
+      fullPath: '/cron'
+      preLoaderRoute: typeof CronRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/csv-json': {
+      id: '/csv-json'
+      path: '/csv-json'
+      fullPath: '/csv-json'
+      preLoaderRoute: typeof CsvJsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/csv-xlsx': {
+      id: '/csv-xlsx'
+      path: '/csv-xlsx'
+      fullPath: '/csv-xlsx'
+      preLoaderRoute: typeof CsvXlsxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/curl-to-fetch': {
+      id: '/curl-to-fetch'
+      path: '/curl-to-fetch'
+      fullPath: '/curl-to-fetch'
+      preLoaderRoute: typeof CurlToFetchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diff': {
+      id: '/diff'
+      path: '/diff'
+      fullPath: '/diff'
+      preLoaderRoute: typeof DiffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escape': {
+      id: '/escape'
+      path: '/escape'
+      fullPath: '/escape'
+      preLoaderRoute: typeof EscapeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exif': {
+      id: '/exif'
+      path: '/exif'
+      fullPath: '/exif'
+      preLoaderRoute: typeof ExifRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hash': {
+      id: '/hash'
+      path: '/hash'
+      fullPath: '/hash'
+      preLoaderRoute: typeof HashRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/html-to-markdown': {
+      id: '/html-to-markdown'
+      path: '/html-to-markdown'
+      fullPath: '/html-to-markdown'
+      preLoaderRoute: typeof HtmlToMarkdownRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-converter': {
+      id: '/image-converter'
+      path: '/image-converter'
+      fullPath: '/image-converter'
+      preLoaderRoute: typeof ImageConverterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-to-pdf': {
+      id: '/image-to-pdf'
+      path: '/image-to-pdf'
+      fullPath: '/image-to-pdf'
+      preLoaderRoute: typeof ImageToPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/json-format': {
+      id: '/json-format'
+      path: '/json-format'
+      fullPath: '/json-format'
+      preLoaderRoute: typeof JsonFormatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/json-to-ts': {
+      id: '/json-to-ts'
+      path: '/json-to-ts'
+      fullPath: '/json-to-ts'
+      preLoaderRoute: typeof JsonToTsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/json-toml': {
+      id: '/json-toml'
+      path: '/json-toml'
+      fullPath: '/json-toml'
+      preLoaderRoute: typeof JsonTomlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/json-yaml': {
+      id: '/json-yaml'
+      path: '/json-yaml'
+      fullPath: '/json-yaml'
+      preLoaderRoute: typeof JsonYamlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jwt': {
+      id: '/jwt'
+      path: '/jwt'
+      fullPath: '/jwt'
+      preLoaderRoute: typeof JwtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lorem': {
+      id: '/lorem'
+      path: '/lorem'
+      fullPath: '/lorem'
+      preLoaderRoute: typeof LoremRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markdown-html': {
+      id: '/markdown-html'
+      path: '/markdown-html'
+      fullPath: '/markdown-html'
+      preLoaderRoute: typeof MarkdownHtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markdown-table': {
+      id: '/markdown-table'
+      path: '/markdown-table'
+      fullPath: '/markdown-table'
+      preLoaderRoute: typeof MarkdownTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markdown-to-pdf': {
+      id: '/markdown-to-pdf'
+      path: '/markdown-to-pdf'
+      fullPath: '/markdown-to-pdf'
+      preLoaderRoute: typeof MarkdownToPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minify': {
+      id: '/minify'
+      path: '/minify'
+      fullPath: '/minify'
+      preLoaderRoute: typeof MinifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/number': {
+      id: '/number'
+      path: '/number'
+      fullPath: '/number'
+      preLoaderRoute: typeof NumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/password': {
+      id: '/password'
+      path: '/password'
+      fullPath: '/password'
+      preLoaderRoute: typeof PasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pdf-to-markdown': {
+      id: '/pdf-to-markdown'
+      path: '/pdf-to-markdown'
+      fullPath: '/pdf-to-markdown'
+      preLoaderRoute: typeof PdfToMarkdownRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qr': {
+      id: '/qr'
+      path: '/qr'
+      fullPath: '/qr'
+      preLoaderRoute: typeof QrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regex': {
+      id: '/regex'
+      path: '/regex'
+      fullPath: '/regex'
+      preLoaderRoute: typeof RegexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/releases': {
+      id: '/releases'
+      path: '/releases'
+      fullPath: '/releases'
+      preLoaderRoute: typeof ReleasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slugify': {
+      id: '/slugify'
+      path: '/slugify'
+      fullPath: '/slugify'
+      preLoaderRoute: typeof SlugifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sort': {
+      id: '/sort'
+      path: '/sort'
+      fullPath: '/sort'
+      preLoaderRoute: typeof SortRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sql-format': {
+      id: '/sql-format'
+      path: '/sql-format'
+      fullPath: '/sql-format'
+      preLoaderRoute: typeof SqlFormatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/svg-png': {
+      id: '/svg-png'
+      path: '/svg-png'
+      fullPath: '/svg-png'
+      preLoaderRoute: typeof SvgPngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/timestamp': {
+      id: '/timestamp'
+      path: '/timestamp'
+      fullPath: '/timestamp'
+      preLoaderRoute: typeof TimestampRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/url-encode': {
+      id: '/url-encode'
+      path: '/url-encode'
+      fullPath: '/url-encode'
+      preLoaderRoute: typeof UrlEncodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/url-parse': {
+      id: '/url-parse'
+      path: '/url-parse'
+      fullPath: '/url-parse'
+      preLoaderRoute: typeof UrlParseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uuid': {
+      id: '/uuid'
+      path: '/uuid'
+      fullPath: '/uuid'
+      preLoaderRoute: typeof UuidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/xml-json': {
+      id: '/xml-json'
+      path: '/xml-json'
+      fullPath: '/xml-json'
+      preLoaderRoute: typeof XmlJsonRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
