@@ -16,9 +16,9 @@ import {
 export const Route = createFileRoute("/json-format")({
   head: () => ({
     meta: [
-      { title: "JSON Formatter & Validator — Pretty Print, Minify, Validate" },
+      { title: "JSON Formatter & Validator: Pretty Print, Minify, Validate" },
       { name: "description", content: "Pretty-print, minify, and validate JSON. Tolerates comments and trailing commas. Local in your browser." },
-      { property: "og:title", content: "JSON Formatter — Switchboard" },
+      { property: "og:title", content: "JSON Formatter | Switchboard" },
       { property: "og:description", content: "Format, minify, validate JSON locally." },
       { property: "og:url", content: "https://switchboard.vexto.app/json-format" },
     ],

@@ -5,13 +5,14 @@ import { Upload, Download } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { csvToXlsx, xlsxToSheets } from "../lib/converters/csv-xlsx";
 import { addRecent } from "../lib/recents";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/csv-xlsx")({
   head: () => ({
     meta: [
-      { title: "CSV ↔ Excel (.xlsx) Converter — Offline" },
+      { title: "CSV ↔ Excel (.xlsx) Converter: Offline" },
       { name: "description", content: "Convert CSV to Excel .xlsx and back in your browser. No upload, multi-sheet support." },
-      { property: "og:title", content: "CSV ↔ Excel Converter — Switchboard" },
+      { property: "og:title", content: "CSV ↔ Excel Converter | Switchboard" },
       { property: "og:description", content: "Local CSV ↔ XLSX converter." },
       { property: "og:url", content: "https://switchboard.vexto.app/csv-xlsx" },
     ],
@@ -113,6 +114,6 @@ function Page() {
 
 function downloadBlob(blob: Blob, name: string) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  a.href = URL.createObjectURL(blob); a.download = name; a.click(); converted();
   URL.revokeObjectURL(a.href);
 }

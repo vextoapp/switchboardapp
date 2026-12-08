@@ -3,14 +3,14 @@ import { Footer } from "../components/Footer";
 import { ShieldCheck, WifiOff, Zap } from "lucide-react";
 
 const DESC =
-  "Switchboard is an offline-first, local-only converter toolbox for the browser — 40+ tools that run on your device with no uploads and no accounts.";
+  "Switchboard is an offline-first, local-only converter toolbox for the browser: 40+ tools that run on your device with no uploads and no accounts.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Switchboard" },
+      { title: "About | Switchboard" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "About — Switchboard" },
+      { property: "og:title", content: "About | Switchboard" },
       { property: "og:description", content: DESC },
       { property: "og:url", content: "https://switchboard.vexto.app/about" },
     ],
@@ -91,8 +91,8 @@ function AboutPage() {
           </blockquote>
           <p className="text-muted-foreground">
             Switchboard is a Progressive Web App built to work locally. It does not ask you to upload files to a
-            Switchboard server, create an account, or hand over an email address. There are no ads, no telemetry, and no
-            tracking baked into the product.
+            Switchboard server, create an account, or hand over an email address. There are no ads and nothing that follows
+            you around the web; we only count visits and catch errors, cookie-free (see the Privacy Policy).
           </p>
           <p className="text-muted-foreground">
             Once you have visited it, you can install it and use the toolbox offline. That is handy on a plane, in patchy
@@ -159,7 +159,7 @@ function AboutPage() {
           <p className="text-muted-foreground">
             Switchboard is open source under the{" "}
             <a
-              href="https://github.com/vextoapp/switchboard/blob/main/LICENSE"
+              href="https://github.com/vextoapp/switchboardapp/blob/main/LICENSE"
               target="_blank"
               rel="noreferrer noopener"
               className="text-foreground hover:underline"
@@ -169,7 +169,7 @@ function AboutPage() {
             . You can inspect the code, raise an issue, suggest a converter, improve the documentation, or contribute
             your own ideas through{" "}
             <a
-              href="https://github.com/vextoapp/switchboard"
+              href="https://github.com/vextoapp/switchboardapp"
               target="_blank"
               rel="noreferrer noopener"
               className="text-foreground hover:underline"

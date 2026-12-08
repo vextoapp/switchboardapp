@@ -15,9 +15,9 @@ import { FileText, XCircle } from "lucide-react";
 export const Route = createFileRoute("/pdf-to-markdown")({
   head: () => ({
     meta: [
-      { title: "PDF to Markdown — Switchboard" },
+      { title: "PDF to Markdown | Switchboard" },
       { name: "description", content: "Convert PDF documents to Markdown in your browser. OCR fallback for scanned PDFs. Nothing uploads." },
-      { property: "og:title", content: "PDF to Markdown — Switchboard" },
+      { property: "og:title", content: "PDF to Markdown | Switchboard" },
       { property: "og:description", content: "Local PDF → Markdown conversion with OCR." },
       { property: "og:url", content: "https://switchboard.vexto.app/pdf-to-markdown" },
     ],

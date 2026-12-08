@@ -11,13 +11,14 @@ import { useLocalStorageState } from "../hooks/useLocalStorageState";
 import { formatBytes, stripExt } from "../lib/format";
 import { addRecent } from "../lib/recents";
 import { Download, Image as ImageIcon, X, Package } from "lucide-react";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/image-converter")({
   head: () => ({
     meta: [
-      { title: "Image Converter — Switchboard" },
+      { title: "Image Converter | Switchboard" },
       { name: "description", content: "Convert images between WebP, PNG and JPG in your browser." },
-      { property: "og:title", content: "Image Converter — Switchboard" },
+      { property: "og:title", content: "Image Converter | Switchboard" },
       { property: "og:description", content: "Local image format conversion." },
       { property: "og:url", content: "https://switchboard.vexto.app/image-converter" },
     ],
@@ -163,7 +164,7 @@ function ImageConverterPage() {
     const a = document.createElement("a");
     a.href = item.result.url;
     a.download = `${stripExt(item.file.name)}.${FORMAT_EXT[format]}`;
-    a.click();
+    a.click(); converted();
   };
 
   const downloadZipAll = async () => {
@@ -178,7 +179,7 @@ function ImageConverterPage() {
     const a = document.createElement("a");
     a.href = url;
     a.download = `converted-${FORMAT_EXT[format]}.zip`;
-    a.click();
+    a.click(); converted();
     URL.revokeObjectURL(url);
     toast.success(`Downloaded ${ready.length} files`);
   };

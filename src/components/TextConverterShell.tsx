@@ -14,6 +14,7 @@ import {
 import { ConverterHeader } from "./ConverterHeader";
 import { addRecent } from "../lib/recents";
 import type { RecentTool } from "../lib/recents";
+import { converted, fileAdded } from "@/lib/lighthouse";
 
 export interface TextConverterShellProps {
   title: string;
@@ -150,6 +151,7 @@ export function TextConverterShell(props: TextConverterShellProps) {
   const copy = async () => {
     if (!output) return;
     await navigator.clipboard.writeText(output);
+    converted();
     setCopied(true);
     toast.success("Copied to clipboard");
     setTimeout(() => setCopied(false), 1500);
@@ -162,6 +164,7 @@ export function TextConverterShell(props: TextConverterShellProps) {
     a.href = URL.createObjectURL(blob);
     a.download = downloadName;
     a.click();
+    converted();
     URL.revokeObjectURL(a.href);
   };
 
@@ -169,6 +172,7 @@ export function TextConverterShell(props: TextConverterShellProps) {
     if (!f) return;
     const text = await f.text();
     onInputChange(text);
+    fileAdded();
     onLoadFile?.(f, text);
     addRecent({ name: f.name, size: f.size, tool: toolPath });
     toast.success(`Loaded ${f.name}`);
@@ -179,6 +183,7 @@ export function TextConverterShell(props: TextConverterShellProps) {
       const text = await navigator.clipboard.readText();
       if (text) {
         onInputChange(text);
+        fileAdded();
         toast.success("Pasted from clipboard");
       }
     } catch {
@@ -357,7 +362,10 @@ export function TextConverterShell(props: TextConverterShellProps) {
               </div>
               <textarea
                 value={input}
-                onChange={(e) => onInputChange(e.target.value)}
+                onChange={(e) => {
+                  onInputChange(e.target.value);
+                  fileAdded();
+                }}
                 spellCheck={false}
                 placeholder={placeholder}
                 className="flex-1 p-4 font-mono text-[13px] resize-none bg-transparent outline-none leading-relaxed scrollbar-thin"

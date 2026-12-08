@@ -6,9 +6,9 @@ import { escapeText, unescapeText, type EscapeMode } from "../lib/converters/esc
 export const Route = createFileRoute("/escape")({
   head: () => ({
     meta: [
-      { title: "String Escape — HTML, JS, CSS, Regex, SQL, URL" },
+      { title: "String Escape: HTML, JS, CSS, Regex, SQL, URL" },
       { name: "description", content: "Escape and unescape strings for HTML entities, JavaScript literals, CSS identifiers, regex, SQL, and URL components." },
-      { property: "og:title", content: "String Escape — Switchboard" },
+      { property: "og:title", content: "String Escape | Switchboard" },
       { property: "og:description", content: "Two-way escapers for HTML, JS, CSS, regex, SQL, URL." },
       { property: "og:url", content: "https://switchboard.vexto.app/escape" },
     ],

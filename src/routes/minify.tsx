@@ -7,9 +7,9 @@ import { formatBytes } from "../lib/format";
 export const Route = createFileRoute("/minify")({
   head: () => ({
     meta: [
-      { title: "Minifier — JavaScript, CSS, and HTML" },
+      { title: "Minifier: JavaScript, CSS, and HTML" },
       { name: "description", content: "Minify JavaScript with Terser, CSS with CSSO, and HTML with html-minifier-terser. Runs entirely in your browser." },
-      { property: "og:title", content: "Minifier — Switchboard" },
+      { property: "og:title", content: "Minifier | Switchboard" },
       { property: "og:description", content: "Local JS / CSS / HTML minification with size savings." },
       { property: "og:url", content: "https://switchboard.vexto.app/minify" },
     ],

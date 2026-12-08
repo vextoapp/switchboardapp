@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy, Clock } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { parseInput, formatAll } from "../lib/converters/timestamp";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/timestamp")({
   head: () => ({
     meta: [
-      { title: "Unix Timestamp Converter — Switchboard" },
+      { title: "Unix Timestamp Converter | Switchboard" },
       { name: "description", content: "Convert Unix timestamps (seconds or milliseconds) to ISO 8601 and human-readable dates. Local, instant." },
-      { property: "og:title", content: "Timestamp Converter — Switchboard" },
+      { property: "og:title", content: "Timestamp Converter | Switchboard" },
       { property: "og:description", content: "Unix ↔ ISO 8601 ↔ human date converter." },
       { property: "og:url", content: "https://switchboard.vexto.app/timestamp" },
     ],
@@ -54,7 +55,7 @@ function Page() {
   }, [input, tz]);
 
   const copy = async (val: string) => {
-    await navigator.clipboard.writeText(val);
+    await navigator.clipboard.writeText(val); converted();
     toast.success("Copied");
   };
 

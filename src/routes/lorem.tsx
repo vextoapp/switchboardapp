@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy, RefreshCw } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { generate, type LoremFlavor } from "../lib/converters/lorem";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/lorem")({
   head: () => ({
     meta: [
-      { title: "Lorem Ipsum Generator — Paragraphs, Sentences, Words" },
+      { title: "Lorem Ipsum Generator: Paragraphs, Sentences, Words" },
       { name: "description", content: "Generate Lorem Ipsum, Hipster, Pirate, or Tech-jargon placeholder text in paragraphs, sentences, or words." },
-      { property: "og:title", content: "Lorem Ipsum Generator — Switchboard" },
+      { property: "og:title", content: "Lorem Ipsum Generator | Switchboard" },
       { property: "og:description", content: "Lorem, Hipster, Pirate, Tech placeholder text." },
       { property: "og:url", content: "https://switchboard.vexto.app/lorem" },
     ],
@@ -48,7 +49,7 @@ function Page() {
   }, [flavor, unit, count]);
 
   const regen = () => setOutput(generate(flavor, unit, count));
-  const copy = async () => { await navigator.clipboard.writeText(output); toast.success("Copied"); };
+  const copy = async () => { await navigator.clipboard.writeText(output); converted(); toast.success("Copied"); };
 
   return (
     <>

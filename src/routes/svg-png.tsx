@@ -5,6 +5,7 @@ import { Download } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { svgToPng, optimizeSvg } from "../lib/converters/svg-png";
 import DOMPurify from "dompurify";
+import { converted } from "@/lib/lighthouse";
 
 function sanitizeSvg(svg: string): string {
   if (typeof window === "undefined") return "";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/svg-png")({
     meta: [
       { title: "SVG → PNG Converter & SVG Optimizer" },
       { name: "description", content: "Convert SVG to PNG at any scale, or optimize SVG with SVGO. Local in your browser." },
-      { property: "og:title", content: "SVG → PNG / Optimizer — Switchboard" },
+      { property: "og:title", content: "SVG → PNG / Optimizer | Switchboard" },
       { property: "og:description", content: "Local SVG → PNG and SVG optimizer." },
       { property: "og:url", content: "https://switchboard.vexto.app/svg-png" },
     ],
@@ -52,7 +53,7 @@ function Page() {
     try {
       const blob = await svgToPng(svg, scale);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "image.png"; a.click();
+      a.href = URL.createObjectURL(blob); a.download = "image.png"; a.click(); converted();
       URL.revokeObjectURL(a.href);
     } catch (e) { toast.error(e instanceof Error ? e.message : "Render failed"); }
   };
@@ -68,7 +69,7 @@ function Page() {
     const out = optimized?.data ?? svg;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([out], { type: "image/svg+xml" }));
-    a.download = "image.svg"; a.click();
+    a.download = "image.svg"; a.click(); converted();
     URL.revokeObjectURL(a.href);
   };
 

@@ -7,9 +7,9 @@ import { useLocalStorageState } from "../hooks/useLocalStorageState";
 export const Route = createFileRoute("/xml-json")({
   head: () => ({
     meta: [
-      { title: "XML ↔ JSON — Switchboard" },
+      { title: "XML ↔ JSON | Switchboard" },
       { name: "description", content: "Convert between XML and JSON in your browser." },
-      { property: "og:title", content: "XML ↔ JSON — Switchboard" },
+      { property: "og:title", content: "XML ↔ JSON | Switchboard" },
       { property: "og:description", content: "Local XML / JSON converter." },
       { property: "og:url", content: "https://switchboard.vexto.app/xml-json" },
     ],

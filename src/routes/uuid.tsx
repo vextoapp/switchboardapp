@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy, RefreshCw } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { generateBatch, type IdKind } from "../lib/converters/uuid";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/uuid")({
   head: () => ({
     meta: [
-      { title: "UUID & NanoID Generator — Switchboard" },
+      { title: "UUID & NanoID Generator | Switchboard" },
       { name: "description", content: "Generate UUID v4, UUID v7, NanoID, and short IDs in bulk. Fast, local, no upload." },
-      { property: "og:title", content: "UUID / NanoID Generator — Switchboard" },
+      { property: "og:title", content: "UUID / NanoID Generator | Switchboard" },
       { property: "og:description", content: "Bulk UUID v4, v7, NanoID and short ID generator." },
       { property: "og:url", content: "https://switchboard.vexto.app/uuid" },
     ],
@@ -46,11 +47,11 @@ function Page() {
   const regen = () => setIds(generateBatch(kind, count, size));
 
   const copyAll = async () => {
-    await navigator.clipboard.writeText(ids.join("\n"));
+    await navigator.clipboard.writeText(ids.join("\n")); converted();
     toast.success(`Copied ${ids.length} IDs`);
   };
   const copyOne = async (id: string) => {
-    await navigator.clipboard.writeText(id);
+    await navigator.clipboard.writeText(id); converted();
     toast.success("Copied");
   };
 

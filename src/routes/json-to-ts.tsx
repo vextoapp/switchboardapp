@@ -7,9 +7,9 @@ import { useLocalStorageState } from "../hooks/useLocalStorageState";
 export const Route = createFileRoute("/json-to-ts")({
   head: () => ({
     meta: [
-      { title: "JSON → TypeScript — Switchboard" },
+      { title: "JSON → TypeScript | Switchboard" },
       { name: "description", content: "Generate TypeScript interfaces from JSON in your browser." },
-      { property: "og:title", content: "JSON → TypeScript — Switchboard" },
+      { property: "og:title", content: "JSON → TypeScript | Switchboard" },
       { property: "og:description", content: "Local JSON to TypeScript types generator." },
       { property: "og:url", content: "https://switchboard.vexto.app/json-to-ts" },
     ],

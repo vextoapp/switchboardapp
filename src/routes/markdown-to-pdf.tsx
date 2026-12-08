@@ -11,20 +11,21 @@ import {
   type PdfPageSize,
   type PdfOrientation,
 } from "../lib/converters/md-to-pdf";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/markdown-to-pdf")({
   head: () => ({
     meta: [
-      { title: "Markdown to PDF Converter — Free, Offline .md to PDF" },
+      { title: "Markdown to PDF Converter: Free, Offline .md to PDF" },
       {
         name: "description",
         content:
           "Convert Markdown to PDF in your browser. Paste .md or upload a file, pick page size, and download a print-ready PDF. Fully offline and private.",
       },
-      { property: "og:title", content: "Markdown to PDF — Switchboard" },
+      { property: "og:title", content: "Markdown to PDF | Switchboard" },
       {
         property: "og:description",
-        content: "Turn Markdown or .md files into clean, paginated PDFs — locally in your browser.",
+        content: "Turn Markdown or .md files into clean, paginated PDFs, locally in your browser.",
       },
       { property: "og:url", content: "https://switchboard.vexto.app/markdown-to-pdf" },
     ],
@@ -100,7 +101,7 @@ function Page() {
       const a = document.createElement("a");
       a.href = url;
       a.download = "document.pdf";
-      a.click();
+      a.click(); converted();
       URL.revokeObjectURL(url);
       addRecent({ name: "Markdown → PDF", size: input.length, tool: "/markdown-to-pdf" });
       toast.success("PDF generated");
@@ -261,7 +262,7 @@ function Page() {
             <h2 className="text-foreground text-base font-bold">About this Markdown to PDF converter</h2>
             <p>
               This free Markdown to PDF converter turns any <code>.md</code> file or pasted
-              Markdown into a clean, paginated PDF — entirely in your browser. Your content
+              Markdown into a clean, paginated PDF, entirely in your browser. Your content
               never leaves your device, so it's safe for private notes, README files, meeting
               minutes, and technical documentation.
             </p>

@@ -9,9 +9,9 @@ const ALGOS: HashAlgo[] = ["MD5", "SHA-1", "SHA-256", "SHA-384", "SHA-512"];
 export const Route = createFileRoute("/hash")({
   head: () => ({
     meta: [
-      { title: "Hash Generator (MD5, SHA-1, SHA-256, SHA-512) — Switchboard" },
-      { name: "description", content: "Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text or files — all in your browser." },
-      { property: "og:title", content: "Hash Generator — Switchboard" },
+      { title: "Hash Generator (MD5, SHA-1, SHA-256, SHA-512) | Switchboard" },
+      { name: "description", content: "Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text or files, all in your browser." },
+      { property: "og:title", content: "Hash Generator | Switchboard" },
       { property: "og:description", content: "Local hash generator. Text or file, MD5 through SHA-512." },
       { property: "og:url", content: "https://switchboard.vexto.app/hash" },
     ],

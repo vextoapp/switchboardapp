@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { parseBase, formatBase, bitwise, type Base } from "../lib/converters/number-base";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/number")({
   head: () => ({
     meta: [
-      { title: "Number Base Converter — Bin · Oct · Dec · Hex" },
+      { title: "Number Base Converter: Bin · Oct · Dec · Hex" },
       { name: "description", content: "Convert between binary, octal, decimal, and hexadecimal. Supports BigInt and 64-bit bitwise AND / OR / XOR / NOT / shifts." },
-      { property: "og:title", content: "Number Base Converter — Switchboard" },
+      { property: "og:title", content: "Number Base Converter | Switchboard" },
       { property: "og:description", content: "Bin · Oct · Dec · Hex with BigInt and bitwise operations." },
       { property: "og:url", content: "https://switchboard.vexto.app/number" },
     ],
@@ -54,7 +55,7 @@ function Page() {
 
   const bw = useMemo(() => parsed.ok ? bitwise(parsed.value < 0n ? 0n : parsed.value, parsedB, shift) : null, [parsed, parsedB, shift]);
 
-  const copy = async (v: string) => { await navigator.clipboard.writeText(v); toast.success("Copied"); };
+  const copy = async (v: string) => { await navigator.clipboard.writeText(v); converted(); toast.success("Copied"); };
 
   return (
     <>

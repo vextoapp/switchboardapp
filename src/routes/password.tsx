@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy, RefreshCw, Shield } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { generatePassword, entropyBits, strengthLabel, type PasswordOpts } from "../lib/converters/password";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/password")({
   head: () => ({
     meta: [
-      { title: "Password Generator — Strong, Random, Local" },
+      { title: "Password Generator: Strong, Random, Local" },
       { name: "description", content: "Generate strong random passwords with adjustable length, character classes, and entropy meter. Runs entirely in your browser." },
-      { property: "og:title", content: "Password Generator — Switchboard" },
+      { property: "og:title", content: "Password Generator | Switchboard" },
       { property: "og:description", content: "Strong random passwords with entropy meter, generated locally." },
       { property: "og:url", content: "https://switchboard.vexto.app/password" },
     ],
@@ -53,7 +54,7 @@ function Page() {
     strong: "bg-brand",
   }[s.tone];
 
-  const copy = async () => { if (pwd) { await navigator.clipboard.writeText(pwd); toast.success("Copied"); } };
+  const copy = async () => { if (pwd) { await navigator.clipboard.writeText(pwd); converted(); toast.success("Copied"); } };
   const set = <K extends keyof PasswordOpts>(k: K, v: PasswordOpts[K]) => setOpts((p) => ({ ...p, [k]: v }));
 
   return (

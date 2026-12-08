@@ -8,9 +8,9 @@ const DESC =
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Switchboard" },
+      { title: "Contact | Switchboard" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Contact — Switchboard" },
+      { property: "og:title", content: "Contact | Switchboard" },
       { property: "og:description", content: DESC },
       { property: "og:url", content: "https://switchboard.vexto.app/contact" },
     ],
@@ -31,14 +31,14 @@ const channels = [
     title: "Report a bug",
     href: "mailto:vextoapp@proton.me?subject=Switchboard%20bug%20report",
     label: "Email a bug report",
-    secondary: { href: "https://github.com/vextoapp/switchboard/issues", label: "or open an issue on GitHub" },
+    secondary: { href: "https://github.com/vextoapp/switchboardapp/issues", label: "or open an issue on GitHub" },
   },
   {
     icon: Lightbulb,
     title: "Suggest a converter or feature",
     href: "mailto:vextoapp@proton.me?subject=Switchboard%20feature%20request",
     label: "Send a feature idea",
-    secondary: { href: "https://github.com/vextoapp/switchboard", label: "or contribute on GitHub" },
+    secondary: { href: "https://github.com/vextoapp/switchboardapp", label: "or contribute on GitHub" },
   },
   {
     icon: Scale,
@@ -121,7 +121,7 @@ function ContactPage() {
           <p className="text-muted-foreground">
             Switchboard is open source under the{" "}
             <a
-              href="https://github.com/vextoapp/switchboard/blob/main/LICENSE"
+              href="https://github.com/vextoapp/switchboardapp/blob/main/LICENSE"
               target="_blank"
               rel="noreferrer noopener"
               className="text-foreground hover:underline"
@@ -130,7 +130,7 @@ function ContactPage() {
             </a>
             . If you would like to inspect the code, improve the docs, fix something, or add a new tool, the{" "}
             <a
-              href="https://github.com/vextoapp/switchboard"
+              href="https://github.com/vextoapp/switchboardapp"
               target="_blank"
               rel="noreferrer noopener"
               className="text-foreground hover:underline"

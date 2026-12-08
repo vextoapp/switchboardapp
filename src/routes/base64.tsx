@@ -6,9 +6,9 @@ import { encodeBase64Text, decodeBase64Text } from "../lib/converters/base64";
 export const Route = createFileRoute("/base64")({
   head: () => ({
     meta: [
-      { title: "Base64 Encoder & Decoder — Switchboard" },
+      { title: "Base64 Encoder & Decoder | Switchboard" },
       { name: "description", content: "Encode and decode Base64 text in your browser. Fast, private, offline." },
-      { property: "og:title", content: "Base64 Encoder / Decoder — Switchboard" },
+      { property: "og:title", content: "Base64 Encoder / Decoder | Switchboard" },
       { property: "og:description", content: "Local Base64 encoder & decoder. No upload." },
       { property: "og:url", content: "https://switchboard.vexto.app/base64" },
     ],

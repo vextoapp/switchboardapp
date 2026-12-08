@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy, Plus, Trash2 } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { parseUrl, buildUrl } from "../lib/converters/url-parse";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/url-parse")({
   head: () => ({
     meta: [
-      { title: "URL Parser — Inspect & Edit Query Params" },
-      { name: "description", content: "Parse a URL into its parts, inspect query parameters, edit them, and rebuild the URL. Local, instant, no tracking." },
-      { property: "og:title", content: "URL Parser — Switchboard" },
+      { title: "URL Parser: Inspect & Edit Query Params" },
+      { name: "description", content: "Parse a URL into its parts, inspect query parameters, edit them, and rebuild the URL. Local and instant." },
+      { property: "og:title", content: "URL Parser | Switchboard" },
       { property: "og:description", content: "Decompose, edit, rebuild URLs and query params." },
       { property: "og:url", content: "https://switchboard.vexto.app/url-parse" },
     ],
@@ -61,7 +62,7 @@ function Page() {
     } catch { return ""; }
   }, [parsed, params]);
 
-  const copy = async (v: string) => { await navigator.clipboard.writeText(v); toast.success("Copied"); };
+  const copy = async (v: string) => { await navigator.clipboard.writeText(v); converted(); toast.success("Copied"); };
 
   return (
     <>

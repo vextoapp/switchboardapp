@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { CASES, toCase } from "../lib/converters/case";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/case")({
   head: () => ({
     meta: [
-      { title: "Case Converter — camelCase, snake_case, kebab-case & More" },
-      { name: "description", content: "Convert text between camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, Title Case and more — all in your browser." },
-      { property: "og:title", content: "Case Converter — Switchboard" },
+      { title: "Case Converter: camelCase, snake_case, kebab-case & More" },
+      { name: "description", content: "Convert text between camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case, Title Case and more, all in your browser." },
+      { property: "og:title", content: "Case Converter | Switchboard" },
       { property: "og:description", content: "Convert text between 10 case styles, instantly and locally." },
       { property: "og:url", content: "https://switchboard.vexto.app/case" },
     ],
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/case")({
 function Page() {
   const [input, setInput] = useState("The quick brown fox jumps over the lazy dog");
 
-  const copy = async (v: string) => { await navigator.clipboard.writeText(v); toast.success("Copied"); };
+  const copy = async (v: string) => { await navigator.clipboard.writeText(v); converted(); toast.success("Copied"); };
 
   return (
     <>

@@ -7,9 +7,9 @@ import { computeLineDiff, canonicalizeJson, summary } from "../lib/converters/di
 export const Route = createFileRoute("/diff")({
   head: () => ({
     meta: [
-      { title: "Diff Viewer — Compare Text & JSON, Online" },
+      { title: "Diff Viewer: Compare Text & JSON, Online" },
       { name: "description", content: "Compare two pieces of text or JSON side-by-side. Line-level highlights, JSON canonicalization, fully offline." },
-      { property: "og:title", content: "Diff Viewer — Switchboard" },
+      { property: "og:title", content: "Diff Viewer | Switchboard" },
       { property: "og:description", content: "Local text & JSON diff with line highlights." },
       { property: "og:url", content: "https://switchboard.vexto.app/diff" },
     ],

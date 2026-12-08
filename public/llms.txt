@@ -1,6 +1,6 @@
 # Switchboard
 
-> Offline-first file converter toolbox. PDF, images, Markdown, HTML, CSV, JSON and more — converted entirely in the browser. No upload, installable as a PWA.
+> Offline-first file converter toolbox. PDF, images, Markdown, HTML, CSV, JSON and more, converted entirely in the browser. No upload, installable as a PWA.
 
 ## Pages
 
@@ -46,3 +46,7 @@
 - [SQL Formatter](/sql-format): Pretty-print SQL for many dialects.
 - [Minifier](/minify): Minify JS, CSS, HTML.
 - [URL Parser](/url-parse): Decompose, edit query params, rebuild URLs.
+
+## Privacy
+
+Files and text are converted in the browser and never uploaded. No accounts, no cookies. The OCR engine and fonts are served from switchboard.vexto.app itself. Cookie-free visit counts (Lighthouse, by VextoApps) and error reports (Sentry) never include files, file names or text. Hosted on Cloudflare Pages. Made by VextoApps (https://vexto.app), contact vextoapp@proton.me.

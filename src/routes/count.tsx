@@ -6,9 +6,9 @@ import { countText } from "../lib/converters/count";
 export const Route = createFileRoute("/count")({
   head: () => ({
     meta: [
-      { title: "Word & Character Counter — Reading Time, Lines, Sentences" },
+      { title: "Word & Character Counter: Reading Time, Lines, Sentences" },
       { name: "description", content: "Count characters, words, lines, sentences, paragraphs, plus reading and speaking time. Local, instant, no upload." },
-      { property: "og:title", content: "Word Counter — Switchboard" },
+      { property: "og:title", content: "Word Counter | Switchboard" },
       { property: "og:description", content: "Words, chars, lines, sentences, paragraphs, reading time." },
       { property: "og:url", content: "https://switchboard.vexto.app/count" },
     ],

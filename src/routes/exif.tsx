@@ -5,13 +5,14 @@ import { Upload, Download, MapPin } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { readExif, stripMetadata, type ExifSummary } from "../lib/converters/exif";
 import { addRecent } from "../lib/recents";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/exif")({
   head: () => ({
     meta: [
-      { title: "EXIF Viewer & Stripper — Remove GPS Metadata from Photos" },
+      { title: "EXIF Viewer & Stripper: Remove GPS Metadata from Photos" },
       { name: "description", content: "View EXIF metadata (camera, GPS, date) from JPG/PNG/HEIC photos, and download a stripped copy. 100% in your browser." },
-      { property: "og:title", content: "EXIF Viewer / Stripper — Switchboard" },
+      { property: "og:title", content: "EXIF Viewer / Stripper | Switchboard" },
       { property: "og:description", content: "Read & remove photo metadata locally. Privacy-first." },
       { property: "og:url", content: "https://switchboard.vexto.app/exif" },
     ],
@@ -50,7 +51,7 @@ function Page() {
     try {
       const blob = await stripMetadata(file);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = `stripped-${file.name}`; a.click();
+      a.href = URL.createObjectURL(blob); a.download = `stripped-${file.name}`; a.click(); converted();
       URL.revokeObjectURL(a.href);
       toast.success("Downloaded stripped copy");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Strip failed"); }
@@ -91,7 +92,7 @@ function Page() {
                   <MapPin className="size-4 text-destructive shrink-0" />
                   <div className="flex-1">
                     <div className="font-bold text-destructive">GPS location embedded</div>
-                    <div className="text-xs font-mono">{exif.gps.lat.toFixed(5)}, {exif.gps.lon.toFixed(5)} — view on map</div>
+                    <div className="text-xs font-mono">{exif.gps.lat.toFixed(5)}, {exif.gps.lon.toFixed(5)} · view on map</div>
                   </div>
                 </a>
               )}

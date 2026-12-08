@@ -12,9 +12,9 @@ import { useLocalStorageState } from "../hooks/useLocalStorageState";
 export const Route = createFileRoute("/csv-json")({
   head: () => ({
     meta: [
-      { title: "CSV ↔ JSON — Switchboard" },
+      { title: "CSV ↔ JSON | Switchboard" },
       { name: "description", content: "Convert CSV and JSON locally in your browser. Paste or upload files to switch between tabular CSV and structured JSON formats." },
-      { property: "og:title", content: "CSV ↔ JSON — Switchboard" },
+      { property: "og:title", content: "CSV ↔ JSON | Switchboard" },
       { property: "og:description", content: "Convert CSV and JSON locally in your browser. Paste or upload files to switch between tabular CSV and structured JSON formats." },
       { property: "og:url", content: "https://switchboard.vexto.app/csv-json" },
     ],

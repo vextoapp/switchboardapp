@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { parseColor, formatAll } from "../lib/converters/color";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/color")({
   head: () => ({
     meta: [
-      { title: "Color Converter (HEX, RGB, HSL, OKLCH) — Switchboard" },
+      { title: "Color Converter (HEX, RGB, HSL, OKLCH) | Switchboard" },
       { name: "description", content: "Convert colors between HEX, RGB, HSL, OKLCH, and OKLAB. Modern CSS Color 4 ready." },
-      { property: "og:title", content: "Color Converter — Switchboard" },
+      { property: "og:title", content: "Color Converter | Switchboard" },
       { property: "og:description", content: "HEX ↔ RGB ↔ HSL ↔ OKLCH converter with live preview." },
       { property: "og:url", content: "https://switchboard.vexto.app/color" },
     ],
@@ -43,7 +44,7 @@ function Page() {
   }, [input]);
 
   const copy = async (val: string) => {
-    await navigator.clipboard.writeText(val);
+    await navigator.clipboard.writeText(val); converted();
     toast.success("Copied");
   };
 

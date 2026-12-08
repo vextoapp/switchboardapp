@@ -1,69 +1,67 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - tanstackStart, viteReact, tailwindcss, tsConfigPaths, nitro (build-only using cloudflare as a default target),
-//     componentTagger (dev-only), VITE_* env injection, @ path alias, React/TanStack dedupe,
-//     error logger plugins, and sandbox detection (port/host/strictPort).
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+// Plain TanStack Start + Nitro build for Cloudflare Pages (replaced Lovable's
+// @lovable.dev/vite-tanstack-config wrapper on 2026-12-08, same as TinyText and Vexto OS).
+import { defineConfig } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { nitro } from "nitro/vite";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import tsConfigPaths from "vite-tsconfig-paths";
 import { VitePWA } from "vite-plugin-pwa";
 
-export default defineConfig({
-  tanstackStart: {
-    server: { entry: "server" },
-  },
-  vite: {
-    plugins: [
-      VitePWA({
-        registerType: "autoUpdate",
-        injectRegister: false,
-        devOptions: { enabled: false },
-        includeAssets: ["favicon.ico", "icon-192.png", "icon-512.png"],
-        manifest: {
-          name: "Switchboard — Offline Converter Toolbox",
-          short_name: "Switchboard",
-          description:
-            "Convert PDF, images, Markdown, HTML, CSV and JSON locally in your browser. Fully offline.",
-          theme_color: "#0f172a",
-          background_color: "#f8fafc",
-          display: "standalone",
-          start_url: "/",
-          scope: "/",
-          icons: [
-            { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-            { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
-            { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
-          ],
-        },
-        workbox: {
-          globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2,wasm}"],
-          maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
-          navigateFallback: "/",
-          navigateFallbackDenylist: [/^\/api/, /^\/~/],
-          runtimeCaching: [
-            {
-              urlPattern: ({ request }: { request: Request }) => request.mode === "navigate",
-              handler: "NetworkFirst",
-              options: { cacheName: "html", networkTimeoutSeconds: 3 },
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
-              handler: "CacheFirst",
-              options: {
-                cacheName: "google-fonts",
-                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              },
-            },
-            {
-              urlPattern: /\/tesseract\/.*\.(wasm|js|traineddata(\.gz)?)$/,
-              handler: "CacheFirst",
-              options: {
-                cacheName: "tesseract-assets",
-                expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              },
-            },
-          ],
-        },
-      }),
+export default defineConfig(({ command }) => ({
+  resolve: {
+    alias: { "@": `${process.cwd()}/src` },
+    dedupe: [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+      "@tanstack/react-query",
+      "@tanstack/query-core",
     ],
   },
-});
+  server: { host: "::", port: 8080 },
+  plugins: [
+    tailwindcss(),
+    tsConfigPaths({ projects: ["./tsconfig.json"] }),
+    // src/server.ts wraps TanStack Start's server entry (friendly SSR error page, security headers).
+    tanstackStart({ server: { entry: "server" } }),
+    command === "build" && nitro({ preset: "cloudflare-pages", cloudflare: { nodeCompat: true } }),
+    viteReact(),
+    VitePWA({
+      registerType: "autoUpdate",
+      // src/lib/pwa.ts registers /sw.js with workbox-window.
+      injectRegister: false,
+      devOptions: { enabled: false },
+      // We ship our own public/manifest.webmanifest.
+      manifest: false,
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2,wasm}"],
+        // _worker.js/ is the server bundle; Pages never serves it, and one 404 here fails the
+        // install. The OCR engine (~20 MB) is cached on first use instead of at install.
+        globIgnores: ["_worker.js/**", "tesseract/**"],
+        maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
+        // No navigateFallback: pages are server-rendered, so there's no precached "/" to
+        // fall back to (Workbox throws on install if there is). Visited pages are cached by
+        // the NetworkFirst rule below, so they still open offline.
+        navigateFallback: null,
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }: { request: Request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: { cacheName: "html", networkTimeoutSeconds: 3 },
+          },
+          {
+            urlPattern: /\/tesseract\/.*\.(wasm|js|traineddata(\.gz)?)$/,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "tesseract-assets",
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
+        ],
+      },
+    }),
+  ].filter(Boolean),
+}));

@@ -7,9 +7,9 @@ const DESC =
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms and Conditions — Switchboard" },
+      { title: "Terms and Conditions | Switchboard" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Terms and Conditions — Switchboard" },
+      { property: "og:title", content: "Terms and Conditions | Switchboard" },
       { property: "og:description", content: DESC },
       { property: "og:url", content: "https://switchboard.vexto.app/terms" },
     ],
@@ -193,7 +193,7 @@ function TermsPage() {
               <p>
                 The Switchboard codebase is available under the{" "}
                 <a
-                  href="https://github.com/vextoapp/switchboard/blob/main/LICENSE"
+                  href="https://github.com/vextoapp/switchboardapp/blob/main/LICENSE"
                   target="_blank"
                   rel="noreferrer noopener"
                   className="text-foreground hover:underline"

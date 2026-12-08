@@ -6,9 +6,9 @@ import { jsonToYaml, yamlToJson } from "../lib/converters/json-yaml";
 export const Route = createFileRoute("/json-yaml")({
   head: () => ({
     meta: [
-      { title: "JSON ↔ YAML — Switchboard" },
+      { title: "JSON ↔ YAML | Switchboard" },
       { name: "description", content: "Convert between JSON and YAML in your browser. Two-way, structure-preserving." },
-      { property: "og:title", content: "JSON ↔ YAML — Switchboard" },
+      { property: "og:title", content: "JSON ↔ YAML | Switchboard" },
       { property: "og:description", content: "Local JSON / YAML converter." },
       { property: "og:url", content: "https://switchboard.vexto.app/json-yaml" },
     ],

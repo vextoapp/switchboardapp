@@ -6,9 +6,9 @@ import { runRegex, highlightMatches } from "../lib/converters/regex";
 export const Route = createFileRoute("/regex")({
   head: () => ({
     meta: [
-      { title: "Regex Tester — Live Match Highlighting" },
+      { title: "Regex Tester: Live Match Highlighting" },
       { name: "description", content: "Test regular expressions with live match highlighting and capture-group inspection. Runs in your browser." },
-      { property: "og:title", content: "Regex Tester — Switchboard" },
+      { property: "og:title", content: "Regex Tester | Switchboard" },
       { property: "og:description", content: "Live regex tester with capture groups." },
       { property: "og:url", content: "https://switchboard.vexto.app/regex" },
     ],

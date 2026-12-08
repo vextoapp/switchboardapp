@@ -15,6 +15,7 @@ import { registerPWA } from "../lib/pwa";
 import { suppressHydrationWarningProp } from "../components/SafeHydrate";
 import { Toaster } from "../components/ui/sonner";
 import { installHydrationLogger } from "../lib/hydration-logger";
+import { captureError } from "../lib/sentry-browser";
 
 function NotFoundComponent() {
   return (
@@ -41,6 +42,9 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  useEffect(() => {
+    captureError(error);
+  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -74,6 +78,29 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Only the origins the app really uses: itself, Sentry (errors) and Lighthouse (visit
+  // counts). Files never leave the browser. 'wasm-unsafe-eval' and blob: workers are for
+  // the self-hosted OCR engine and the PDF worker; blob:/data: images are converter output.
+  headers: ({ ssr }) => {
+    const nonce = ssr?.nonce;
+    if (!nonce) return;
+    return {
+      "Content-Security-Policy": [
+        "default-src 'self'",
+        `script-src 'self' 'nonce-${nonce}' 'wasm-unsafe-eval' https://lighthouse.vexto.app`,
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:",
+        "font-src 'self' data:",
+        "connect-src 'self' data: blob: https://*.ingest.de.sentry.io https://lighthouse.vexto.app",
+        "worker-src 'self' blob:",
+        "manifest-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+      ].join("; "),
+    };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -88,13 +115,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Switchboard" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Switchboard — Offline Converter Toolbox" },
-      { property: "og:title", content: "Switchboard — Offline Converter Toolbox" },
-      { name: "twitter:title", content: "Switchboard — Offline Converter Toolbox" },
+      { title: "Switchboard: Offline Converter Toolbox" },
+      { property: "og:title", content: "Switchboard: Offline Converter Toolbox" },
+      { name: "twitter:title", content: "Switchboard: Offline Converter Toolbox" },
       { property: "og:description", content: "Offline file converter toolbox. Convert PDF, images, Markdown, HTML, CSV and JSON locally in your browser." },
       { name: "twitter:description", content: "Offline file converter toolbox. Convert PDF, images, Markdown, HTML, CSV and JSON locally in your browser." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/nlUWylYOe3Uwfud0dVQKFxtaxZs1/social-images/social-1780401365887-og-image.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/nlUWylYOe3Uwfud0dVQKFxtaxZs1/social-images/social-1780401365887-og-image.webp" },
+      { property: "og:image", content: "https://switchboard.vexto.app/og-image.jpg" },
+      { name: "twitter:image", content: "https://switchboard.vexto.app/og-image.jpg" },
       { name: "google-site-verification", content: "fZlb_ANyVpxbl5bNMBTQqSr8u5E-ExZNSJldqD6nrAs" },
     ],
     links: [
@@ -107,9 +134,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
+    ],
+    // Listed here rather than as JSX so HeadContent stamps each script with the CSP nonce.
+    scripts: [
+      // Lighthouse: Vexto's own cookie-free product analytics. Events: src/lib/lighthouse.ts.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+        defer: true,
+        src: "https://lighthouse.vexto.app/l.js",
+        "data-app": "switchboard",
+        integrity: "sha384-n15pUIOuuS4+h5/6F12STrgY/ICKhfaSc0uf4eB4v83tIiD9qwA0SuZkDNSsJOgv",
+        crossOrigin: "anonymous",
+      },
+      {
+        children:
+          'window.lighthouse=window.lighthouse||{q:[],track:function(){this.q.push(["track"].concat([].slice.call(arguments)))},identify:function(){this.q.push(["identify"].concat([].slice.call(arguments)))}}',
       },
     ],
   }),

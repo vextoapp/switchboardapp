@@ -6,9 +6,9 @@ import { toMarkdownTable, type Align, type MdTableOpts } from "../lib/converters
 export const Route = createFileRoute("/markdown-table")({
   head: () => ({
     meta: [
-      { title: "Markdown Table Generator — Paste CSV or TSV" },
+      { title: "Markdown Table Generator: Paste CSV or TSV" },
       { name: "description", content: "Paste CSV, TSV, or any delimited data and get a clean GitHub-flavored Markdown table with alignment options." },
-      { property: "og:title", content: "Markdown Table Generator — Switchboard" },
+      { property: "og:title", content: "Markdown Table Generator | Switchboard" },
       { property: "og:description", content: "Turn CSV/TSV into a Markdown table, instantly." },
       { property: "og:url", content: "https://switchboard.vexto.app/markdown-table" },
     ],

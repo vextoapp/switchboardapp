@@ -6,9 +6,9 @@ import { slugify, type SlugOpts } from "../lib/converters/slugify";
 export const Route = createFileRoute("/slugify")({
   head: () => ({
     meta: [
-      { title: "Slugify — URL Slug Generator" },
+      { title: "Slugify: URL Slug Generator" },
       { name: "description", content: "Convert any text to a clean URL-safe slug. Unicode-aware, customizable separator and max length." },
-      { property: "og:title", content: "Slugify — Switchboard" },
+      { property: "og:title", content: "Slugify | Switchboard" },
       { property: "og:description", content: "URL slug generator. Unicode, custom separator, length cap." },
       { property: "og:url", content: "https://switchboard.vexto.app/slugify" },
     ],

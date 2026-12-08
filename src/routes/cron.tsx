@@ -6,9 +6,9 @@ import { explainCron, CRON_PRESETS } from "../lib/converters/cron";
 export const Route = createFileRoute("/cron")({
   head: () => ({
     meta: [
-      { title: "Cron Expression Explainer — Human-readable + Next Runs" },
+      { title: "Cron Expression Explainer: Human-readable + Next Runs" },
       { name: "description", content: "Decode any cron expression into plain English and preview the next 5 scheduled runs. Works entirely in your browser." },
-      { property: "og:title", content: "Cron Explainer — Switchboard" },
+      { property: "og:title", content: "Cron Explainer | Switchboard" },
       { property: "og:description", content: "Cron to English, plus the next 5 run times." },
       { property: "og:url", content: "https://switchboard.vexto.app/cron" },
     ],

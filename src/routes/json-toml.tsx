@@ -6,9 +6,9 @@ import { jsonToToml, tomlToJson } from "../lib/converters/json-toml";
 export const Route = createFileRoute("/json-toml")({
   head: () => ({
     meta: [
-      { title: "JSON ↔ TOML — Switchboard" },
+      { title: "JSON ↔ TOML | Switchboard" },
       { name: "description", content: "Convert between JSON and TOML config in your browser." },
-      { property: "og:title", content: "JSON ↔ TOML — Switchboard" },
+      { property: "og:title", content: "JSON ↔ TOML | Switchboard" },
       { property: "og:description", content: "Local JSON / TOML converter." },
       { property: "og:url", content: "https://switchboard.vexto.app/json-toml" },
     ],

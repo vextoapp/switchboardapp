@@ -185,14 +185,14 @@ device.
 
 Requirements:
 
-- [Bun](https://bun.sh) (latest)
+- Node.js 22 LTS
 - Node.js 20+ (for editor tooling)
 
 ```bash
 git clone https://github.com/vextoapp/switchboard.git
 cd switchboard
-bun install
-bun run dev
+npm ci
+npm run dev
 ```
 
 Then open the local URL Vite prints (defaults to <http://localhost:5173>).
@@ -200,8 +200,8 @@ Then open the local URL Vite prints (defaults to <http://localhost:5173>).
 Production build:
 
 ```bash
-bun run build
-bun run preview
+npm run build
+npm run preview
 ```
 
 ## Project structure

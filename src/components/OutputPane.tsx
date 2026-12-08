@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { toast } from "sonner";
+import { converted } from "@/lib/lighthouse";
 
 export function OutputPane({
   label,
@@ -20,6 +21,7 @@ export function OutputPane({
   const onCopy = async () => {
     if (text == null) return;
     await navigator.clipboard.writeText(text);
+    converted();
     setCopied(true);
     toast.success("Copied to clipboard");
     setTimeout(() => setCopied(false), 1500);
@@ -33,6 +35,7 @@ export function OutputPane({
     a.href = url;
     a.download = downloadName;
     a.click();
+    converted();
     URL.revokeObjectURL(url);
     toast.success(`Downloaded ${downloadName}`);
   };

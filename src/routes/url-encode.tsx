@@ -6,9 +6,9 @@ import { encodeUrl, decodeUrl } from "../lib/converters/url-encode";
 export const Route = createFileRoute("/url-encode")({
   head: () => ({
     meta: [
-      { title: "URL Encoder & Decoder — Switchboard" },
+      { title: "URL Encoder & Decoder | Switchboard" },
       { name: "description", content: "Encode and decode URL components in your browser. Local, offline, no upload." },
-      { property: "og:title", content: "URL Encoder / Decoder — Switchboard" },
+      { property: "og:title", content: "URL Encoder / Decoder | Switchboard" },
       { property: "og:description", content: "Local URL component encoder & decoder." },
       { property: "og:url", content: "https://switchboard.vexto.app/url-encode" },
     ],

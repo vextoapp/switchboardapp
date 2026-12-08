@@ -10,11 +10,7 @@ export function registerPWA() {
   })();
 
   const host = window.location.hostname;
-  const isPreviewHost =
-    host.includes("id-preview--") ||
-    host.includes("lovableproject.com") ||
-    host === "localhost" ||
-    host === "127.0.0.1";
+  const isPreviewHost = host === "localhost" || host === "127.0.0.1";
 
   if (inIframe || isPreviewHost) {
     if ("serviceWorker" in navigator) {

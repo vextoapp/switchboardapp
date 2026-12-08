@@ -2,14 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footer } from "../components/Footer";
 
 const DESC =
-  "How Switchboard handles information: conversions run locally in your browser, with no accounts, no uploads, no analytics, and no behavioural tracking.";
+  "How Switchboard handles information: conversions run locally in your browser, with no accounts, no uploads and no cookies. We count visits and catch errors without ever seeing your files or text.";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Switchboard" },
+      { title: "Privacy Policy | Switchboard" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Privacy Policy — Switchboard" },
+      { property: "og:title", content: "Privacy Policy | Switchboard" },
       { property: "og:description", content: DESC },
       { property: "og:url", content: "https://switchboard.vexto.app/privacy" },
     ],
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/privacy")({
 const details: [string, React.ReactNode][] = [
   ["Service", "Switchboard, including switchboard.vexto.app, its converter tools, and related pages (the Service)"],
   ["Provider", "VextoApps"],
-  ["Effective date", "31 August 2026"],
+  ["Effective date", "8 December 2026"],
   [
     "Privacy contact",
     <a
@@ -62,7 +62,7 @@ function PrivacyPage() {
     <div className="flex-1 overflow-y-auto scrollbar-thin">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <h1 className="text-4xl font-bold tracking-tight mb-4">Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground mb-8">Effective date: 31 August 2026</p>
+        <p className="text-sm text-muted-foreground mb-8">Effective date: 8 December 2026</p>
 
         <p className="text-lg leading-relaxed mb-4 font-medium">
           Switchboard is built on a simple belief: converting a file should not mean handing the file to someone else.
@@ -70,7 +70,8 @@ function PrivacyPage() {
         <p className="text-sm text-muted-foreground leading-relaxed mb-6">
           This Privacy Policy explains how information is handled when you use Switchboard. The short version is that
           your conversions run locally in your browser. Switchboard does not require accounts, does not collect uploaded
-          files because there are no uploads, and does not use analytics, advertising, or behavioural tracking.
+          files because there are no uploads, and has no advertising or behavioural tracking. We count visits and catch
+          errors in a cookie-free way that never includes your files or text (section 6).
         </p>
         <blockquote className="border-l-2 border-brand pl-4 text-sm mb-10">
           We built a toolbox for your files and text, not a system for collecting them.
@@ -99,9 +100,9 @@ function PrivacyPage() {
                 database, or send them to VextoApps for conversion.
               </p>
               <p>
-                Switchboard also does not run advertising scripts, analytics services, telemetry, tracking pixels, or
-                advertising cookies. It does not sell, rent, or share user files or converter inputs because it does not
-                receive them.
+                Switchboard does not run advertising scripts, tracking pixels, or cookies. It does not sell, rent, or
+                share user files or converter inputs because it does not receive them. Even the OCR engine and fonts
+                are served from switchboard.vexto.app itself, so using a tool sends nothing to another company.
               </p>
             </div>
           </section>
@@ -153,32 +154,48 @@ function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold mb-2">5. Website delivery, fonts, and technical logs</h2>
+            <h2 className="text-base font-semibold mb-2">5. Hosting and technical logs</h2>
             <div className="text-muted-foreground space-y-3">
               <p>
-                Switchboard is delivered through an edge-hosting environment. Like most websites, the hosting layer may
+                Switchboard is hosted on Cloudflare Pages. Like most websites, the hosting layer may
                 process limited technical request information such as IP address, browser and device information,
                 requested pages, timestamps, and security-related events. This processing helps deliver the site, prevent
                 abuse, maintain reliability, and meet applicable legal obligations.
               </p>
               <p>
-                The Service uses a Google Fonts link to load Plus Jakarta Sans and JetBrains Mono. When your browser
-                requests those fonts, Google may receive standard request information, such as your IP address and
-                browser details, under its own privacy practices. These font requests are separate from your conversion
-                inputs; Switchboard does not send your files or text to Google Fonts.
-              </p>
-              <p>
-                We do not use hosting or font-request information to profile you, run targeted advertising, or build a
-                behavioural history.
+                VextoApps keeps no server logs of its own, and we do not use hosting information to profile you, run
+                targeted advertising, or build a behavioural history.
               </p>
             </div>
           </section>
 
           <section>
-            <h2 className="text-base font-semibold mb-2">6. How information is used and shared</h2>
+            <h2 className="text-base font-semibold mb-2">6. Visit counts and error reports</h2>
             <div className="text-muted-foreground space-y-3">
               <p>
-                The limited technical information processed at the hosting and font-delivery layers is used only to
+                We use two small, cookie-free services to know whether Switchboard is used and working. Neither receives
+                your files, file names or text, neither keeps your IP address for us, and neither follows you to other
+                websites.
+              </p>
+              <p>
+                <span className="text-foreground font-medium">Lighthouse (by VextoApps)</span> receives the page path,
+                the referring site, your screen width, and two anonymous events: that you gave a tool some input, and
+                that you copied or downloaded a result, each with the tool's page path. It sets no cookies and stores
+                nothing on your device.
+              </p>
+              <p>
+                <span className="text-foreground font-medium">Sentry</span> receives error reports when something
+                breaks: the error message, where in the code it happened, the page address without its query string or
+                #share link, and your browser and operating system. No IP address, cookies, headers or inputs.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-base font-semibold mb-2">7. How information is used and shared</h2>
+            <div className="text-muted-foreground space-y-3">
+              <p>
+                The limited technical information described in sections 5 and 6 is used only to
                 deliver, protect, and maintain the Service. VextoApps does not sell or share personal information for
                 cross-context behavioural advertising.
               </p>
@@ -191,7 +208,7 @@ function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold mb-2">7. Your privacy choices and rights</h2>
+            <h2 className="text-base font-semibold mb-2">8. Your privacy choices and rights</h2>
             <div className="text-muted-foreground space-y-3">
               <p>
                 You control local Switchboard data through your browser. You can clear the relevant site data, remove the
@@ -214,7 +231,7 @@ function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold mb-2">8. Children</h2>
+            <h2 className="text-base font-semibold mb-2">9. Children</h2>
             <p className="text-muted-foreground">
               Switchboard is a general-audience utility and is not directed to children under 13. We do not knowingly
               collect personal information from children through the Service. If you believe a child has sent personal
@@ -223,7 +240,7 @@ function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold mb-2">9. Security and limitations</h2>
+            <h2 className="text-base font-semibold mb-2">10. Security and limitations</h2>
             <div className="text-muted-foreground space-y-3">
               <p>
                 Switchboard's local-first design reduces the need for your conversion inputs to leave your device. It
@@ -238,7 +255,7 @@ function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold mb-2">10. Changes to this policy</h2>
+            <h2 className="text-base font-semibold mb-2">11. Changes to this policy</h2>
             <p className="text-muted-foreground">
               We may update this Privacy Policy as Switchboard evolves or legal requirements change. The latest version
               will be published on this page with an updated effective date. Where a material change is appropriate to
@@ -247,7 +264,7 @@ function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold mb-2">11. Contact us</h2>
+            <h2 className="text-base font-semibold mb-2">12. Contact us</h2>
             <p className="text-muted-foreground">
               For privacy questions or concerns, email{" "}
               <a

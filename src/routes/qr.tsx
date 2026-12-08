@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Download } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { qrToDataUrl, qrToSvg, wifiPayload, vcardPayload, mailtoPayload, type QrLevel } from "../lib/converters/qr";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/qr")({
   head: () => ({
     meta: [
-      { title: "QR Code Generator — Free, Offline, No Upload" },
-      { name: "description", content: "Generate QR codes from text, URL, WiFi, vCard, or email — download as PNG or SVG. Local in your browser." },
-      { property: "og:title", content: "QR Code Generator — Switchboard" },
+      { title: "QR Code Generator: Free, Offline, No Upload" },
+      { name: "description", content: "Generate QR codes from text, URL, WiFi, vCard, or email, then download as PNG or SVG. Local in your browser." },
+      { property: "og:title", content: "QR Code Generator | Switchboard" },
       { property: "og:description", content: "Local QR code generator. PNG + SVG output." },
       { property: "og:url", content: "https://switchboard.vexto.app/qr" },
     ],
@@ -34,7 +35,7 @@ type Mode = "text" | "url" | "wifi" | "vcard" | "email";
 
 function Page() {
   const [mode, setMode] = useState<Mode>("url");
-  const [text, setText] = useState("https://lovable.dev");
+  const [text, setText] = useState("https://vexto.app");
   const [wifi, setWifi] = useState({ ssid: "", password: "", type: "WPA" as const, hidden: false });
   const [vcard, setVcard] = useState({ name: "", org: "", phone: "", email: "", url: "" });
   const [email, setEmail] = useState({ to: "", subject: "", body: "" });
@@ -65,7 +66,7 @@ function Page() {
   const downloadPng = () => {
     if (!dataUrl) return;
     const a = document.createElement("a");
-    a.href = dataUrl; a.download = "qr.png"; a.click();
+    a.href = dataUrl; a.download = "qr.png"; a.click(); converted();
   };
   const downloadSvg = async () => {
     if (!payload) return;
@@ -73,7 +74,7 @@ function Page() {
       const svg = await qrToSvg(payload, { level });
       const blob = new Blob([svg], { type: "image/svg+xml" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "qr.svg"; a.click();
+      a.href = URL.createObjectURL(blob); a.download = "qr.svg"; a.click(); converted();
       URL.revokeObjectURL(a.href);
     } catch (e) { toast.error(e instanceof Error ? e.message : "SVG export failed"); }
   };

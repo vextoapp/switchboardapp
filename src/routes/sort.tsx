@@ -6,10 +6,10 @@ import { sortLines, type SortOpts } from "../lib/converters/sort-lines";
 export const Route = createFileRoute("/sort")({
   head: () => ({
     meta: [
-      { title: "Line Sorter — Sort, Dedupe, Shuffle Text Lines" },
+      { title: "Line Sorter: Sort, Dedupe, Shuffle Text Lines" },
       { name: "description", content: "Sort text lines alphabetically, numerically, by length, naturally, or shuffle. Remove duplicates and blank lines instantly." },
-      { property: "og:title", content: "Line Sorter — Switchboard" },
-      { property: "og:description", content: "Sort, dedupe, shuffle, reverse — all in your browser." },
+      { property: "og:title", content: "Line Sorter | Switchboard" },
+      { property: "og:description", content: "Sort, dedupe, shuffle and reverse, all in your browser." },
       { property: "og:url", content: "https://switchboard.vexto.app/sort" },
     ],
     links: [{ rel: "canonical", href: "https://switchboard.vexto.app/sort" }],

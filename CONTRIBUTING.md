@@ -19,23 +19,23 @@ By participating in this project you agree to abide by our
 
 Requirements:
 
-- [Bun](https://bun.sh) (latest)
+- Node.js 22 LTS
 - Node.js 20+ (for editor tooling)
 
 ```bash
 git clone https://github.com/vextoapp/switchboard.git
 cd switchboard
-bun install
-bun run dev
+npm ci
+npm run dev
 ```
 
 Other useful scripts:
 
 ```bash
-bun run build      # production build
-bun run preview    # preview the production build
-bun run lint       # ESLint
-bun run format     # Prettier
+npm run build      # production build
+npm run preview    # preview the production build
+npm run lint       # ESLint
+npm run format     # Prettier
 ```
 
 ## Project layout
@@ -94,8 +94,8 @@ add one:
 
 Before requesting review:
 
-- [ ] `bun run lint` passes
-- [ ] `bun run build` succeeds
+- [ ] `npm run lint` passes
+- [ ] `npm run build` succeeds
 - [ ] Manual test in the browser for the affected tool
 - [ ] New tools appear on the home grid, sidebar, sitemap, and `llms.txt`
 - [ ] No raw color classes; only semantic design tokens

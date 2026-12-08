@@ -3,14 +3,14 @@ import { Footer } from "../components/Footer";
 import { RELEASES } from "../lib/releases";
 
 const DESC =
-  "Release notes for Switchboard — what was added, improved and fixed in each version of the offline-first converter toolbox.";
+  "Release notes for Switchboard: what was added, improved and fixed in each version of the offline-first converter toolbox.";
 
 export const Route = createFileRoute("/releases")({
   head: () => ({
     meta: [
-      { title: "Releases — Switchboard" },
+      { title: "Releases | Switchboard" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Releases — Switchboard" },
+      { property: "og:title", content: "Releases | Switchboard" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://switchboard.vexto.app/releases" },

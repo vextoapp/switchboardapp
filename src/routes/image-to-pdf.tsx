@@ -5,13 +5,14 @@ import { Upload, Download, X } from "lucide-react";
 import { ConverterHeader } from "../components/ConverterHeader";
 import { imagesToPdf, pdfToImages, type PageSize } from "../lib/converters/image-to-pdf";
 import { addRecent } from "../lib/recents";
+import { converted } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/image-to-pdf")({
   head: () => ({
     meta: [
-      { title: "Image ↔ PDF Converter — JPG/PNG to PDF, Offline" },
+      { title: "Image ↔ PDF Converter: JPG/PNG to PDF, Offline" },
       { name: "description", content: "Combine JPG, PNG images into a PDF, or extract PDF pages as PNG images. Local in your browser." },
-      { property: "og:title", content: "Image ↔ PDF — Switchboard" },
+      { property: "og:title", content: "Image ↔ PDF | Switchboard" },
       { property: "og:description", content: "JPG/PNG → PDF, and PDF → PNG pages." },
       { property: "og:url", content: "https://switchboard.vexto.app/image-to-pdf" },
     ],
@@ -52,7 +53,7 @@ function Page() {
       const bytes = await imagesToPdf(images, { pageSize, orientation, marginPt: margin });
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "images.pdf"; a.click();
+      a.href = URL.createObjectURL(blob); a.download = "images.pdf"; a.click(); converted();
       URL.revokeObjectURL(a.href);
       addRecent({ name: `${images.length} images → PDF`, size: images.reduce((s, f) => s + f.size, 0), tool: "/image-to-pdf" });
       toast.success("PDF generated");
@@ -66,7 +67,7 @@ function Page() {
       const blobs = await pdfToImages(file);
       for (let i = 0; i < blobs.length; i++) {
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blobs[i]); a.download = `page-${i + 1}.png`; a.click();
+        a.href = URL.createObjectURL(blobs[i]); a.download = `page-${i + 1}.png`; a.click(); converted();
         URL.revokeObjectURL(a.href);
       }
       addRecent({ name: file.name, size: file.size, tool: "/image-to-pdf" });

@@ -7,9 +7,9 @@ import { useLocalStorageState } from "../hooks/useLocalStorageState";
 export const Route = createFileRoute("/html-to-markdown")({
   head: () => ({
     meta: [
-      { title: "HTML → Markdown — Switchboard" },
+      { title: "HTML → Markdown | Switchboard" },
       { name: "description", content: "Convert messy HTML into clean Markdown in your browser." },
-      { property: "og:title", content: "HTML → Markdown — Switchboard" },
+      { property: "og:title", content: "HTML → Markdown | Switchboard" },
       { property: "og:description", content: "Local HTML to Markdown converter." },
       { property: "og:url", content: "https://switchboard.vexto.app/html-to-markdown" },
     ],

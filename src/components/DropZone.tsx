@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { UploadCloud } from "lucide-react";
+import { fileAdded } from "@/lib/lighthouse";
 
 export function DropZone({
   accept,
@@ -19,6 +20,7 @@ export function DropZone({
     (files: FileList | null) => {
       if (!files || files.length === 0) return;
       onFiles(Array.from(files));
+      fileAdded();
     },
     [onFiles],
   );

@@ -6,9 +6,9 @@ import { decodeJwt, verifyHs256 } from "../lib/converters/jwt";
 export const Route = createFileRoute("/jwt")({
   head: () => ({
     meta: [
-      { title: "JWT Decoder — Switchboard" },
-      { name: "description", content: "Decode and inspect JSON Web Tokens. Verify HS256 signatures — 100% in your browser." },
-      { property: "og:title", content: "JWT Decoder — Switchboard" },
+      { title: "JWT Decoder | Switchboard" },
+      { name: "description", content: "Decode and inspect JSON Web Tokens. Verify HS256 signatures, 100% in your browser." },
+      { property: "og:title", content: "JWT Decoder | Switchboard" },
       { property: "og:description", content: "Local JWT decoder & HS256 verifier." },
       { property: "og:url", content: "https://switchboard.vexto.app/jwt" },
     ],
@@ -85,7 +85,7 @@ function Page() {
             value={secret}
             onChange={(e) => { setSecret(e.target.value); setVerify(null); }}
             aria-label="Signing secret"
-            placeholder="Optional — verify signature"
+            placeholder="Optional: verify signature"
             className="flex-1 max-w-xs px-2 py-1 text-xs font-mono bg-transparent border border-border rounded-md outline-none focus:border-brand"
           />
           <button

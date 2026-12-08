@@ -8,9 +8,9 @@ import { Eye, Code as CodeIcon } from "lucide-react";
 export const Route = createFileRoute("/markdown-html")({
   head: () => ({
     meta: [
-      { title: "Markdown ↔ HTML — Switchboard" },
+      { title: "Markdown ↔ HTML | Switchboard" },
       { name: "description", content: "Two-way Markdown and HTML conversion with live preview." },
-      { property: "og:title", content: "Markdown ↔ HTML — Switchboard" },
+      { property: "og:title", content: "Markdown ↔ HTML | Switchboard" },
       { property: "og:description", content: "Local Markdown / HTML converter." },
       { property: "og:url", content: "https://switchboard.vexto.app/markdown-html" },
     ],

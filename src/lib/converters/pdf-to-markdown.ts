@@ -114,7 +114,12 @@ async function ocrPageToText(
   await page.render({ canvas, canvasContext: ctx, viewport } as never).promise;
 
   const { createWorker } = await import("tesseract.js");
+  // Self-hosted (scripts/copy-tesseract.mjs), so OCR never reaches a CDN and works offline.
   const worker = await createWorker("eng", 1, {
+    // Absolute URLs: the worker runs from a blob: URL, where relative paths don't resolve.
+    workerPath: `${location.origin}/tesseract/worker.min.js`,
+    corePath: `${location.origin}/tesseract`,
+    langPath: `${location.origin}/tesseract`,
     logger: (m: { status: string; progress: number }) => {
       if (m.status === "recognizing text") {
         onProgress(baseProgress + m.progress * pageWeight, "OCR");

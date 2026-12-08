@@ -7,9 +7,9 @@ import { formatSql, SQL_DIALECTS } from "../lib/converters/sql-format";
 export const Route = createFileRoute("/sql-format")({
   head: () => ({
     meta: [
-      { title: "SQL Formatter — Pretty-Print PostgreSQL, MySQL, BigQuery" },
+      { title: "SQL Formatter: Pretty-Print PostgreSQL, MySQL, BigQuery" },
       { name: "description", content: "Format and beautify SQL for PostgreSQL, MySQL, SQLite, BigQuery, T-SQL, Snowflake, Redshift and more. Local-only." },
-      { property: "og:title", content: "SQL Formatter — Switchboard" },
+      { property: "og:title", content: "SQL Formatter | Switchboard" },
       { property: "og:description", content: "Beautify SQL for 9 dialects, instantly, locally." },
       { property: "og:url", content: "https://switchboard.vexto.app/sql-format" },
     ],

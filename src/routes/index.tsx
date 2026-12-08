@@ -49,16 +49,16 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Switchboard — Offline Converter Toolbox" },
+      { title: "Switchboard: Offline Converter Toolbox" },
       { name: "description", content: "Convert PDF, images, Markdown, HTML, CSV and JSON in your browser. Local, offline, installable PWA." },
-      { property: "og:title", content: "Switchboard — Offline Converter Toolbox" },
+      { property: "og:title", content: "Switchboard: Offline Converter Toolbox" },
       { property: "og:description", content: "Local-first file converters. PDF, images, Markdown, CSV. Nothing leaves your device." },
-      { property: "og:image", content: "https://switchboard.vexto.app/og-image.png" },
+      { property: "og:image", content: "https://switchboard.vexto.app/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Switchboard — Offline Converter Toolbox" },
-      { name: "twitter:image", content: "https://switchboard.vexto.app/og-image.png" },
-      { name: "twitter:title", content: "Switchboard — Offline Converter Toolbox" },
+      { property: "og:image:alt", content: "Switchboard: Offline Converter Toolbox" },
+      { name: "twitter:image", content: "https://switchboard.vexto.app/og-image.jpg" },
+      { name: "twitter:title", content: "Switchboard: Offline Converter Toolbox" },
       { name: "twitter:description", content: "Local-first file converters. PDF, images, Markdown, CSV. Nothing leaves your device." },
       { property: "og:url", content: "https://switchboard.vexto.app/" },
     ],
@@ -72,7 +72,7 @@ export const Route = createFileRoute("/")({
           name: "Switchboard",
           url: "https://switchboard.vexto.app/",
           description:
-            "Switchboard is a free, offline-first toolbox of 40+ browser-based converters for PDF, images, Markdown, HTML, CSV, JSON, YAML and developer utilities. Nothing is uploaded — every conversion runs locally on your device.",
+            "Switchboard is a free, offline-first toolbox of 40+ browser-based converters for PDF, images, Markdown, HTML, CSV, JSON, YAML and developer utilities. Nothing is uploaded: every conversion runs locally on your device.",
         }),
       },
       {
@@ -289,7 +289,7 @@ const tools: Tool[] = [
   { to: "/markdown-table", title: "Markdown Table", desc: "Paste CSV/TSV, get a clean Markdown table.", icon: Table },
   { to: "/number", title: "Number Base", desc: "Bin · Oct · Dec · Hex with BigInt and bitwise ops.", icon: BinaryIcon },
   { to: "/sort", title: "Line Sorter", desc: "Sort, dedupe, shuffle text lines instantly.", icon: ArrowDownUp },
-  { to: "/escape", title: "String Escape", desc: "Escape HTML, JS, CSS, regex, SQL, URL — both ways.", icon: Quote },
+  { to: "/escape", title: "String Escape", desc: "Escape HTML, JS, CSS, regex, SQL and URL, both ways.", icon: Quote },
   { to: "/sql-format", title: "SQL Formatter", desc: "Pretty-print SQL for PostgreSQL, MySQL, BigQuery + more.", icon: DatabaseIcon },
   { to: "/minify", title: "Minifier", desc: "Minify JS, CSS, and HTML with size savings.", icon: Minimize2 },
   { to: "/url-parse", title: "URL Parser", desc: "Decompose, edit query params, and rebuild URLs.", icon: LinkIcon2 },

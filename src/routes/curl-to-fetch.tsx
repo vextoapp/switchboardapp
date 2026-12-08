@@ -6,9 +6,9 @@ import { curlToFetch } from "../lib/converters/curl-to-fetch";
 export const Route = createFileRoute("/curl-to-fetch")({
   head: () => ({
     meta: [
-      { title: "cURL → fetch — Switchboard" },
+      { title: "cURL → fetch | Switchboard" },
       { name: "description", content: "Convert a curl command to a JavaScript fetch() snippet, in your browser." },
-      { property: "og:title", content: "cURL → fetch — Switchboard" },
+      { property: "og:title", content: "cURL → fetch | Switchboard" },
       { property: "og:description", content: "Paste curl, get fetch()." },
       { property: "og:url", content: "https://switchboard.vexto.app/curl-to-fetch" },
     ],
