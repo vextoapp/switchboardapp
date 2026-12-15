@@ -26,6 +26,8 @@ export const dataCollection: {
 type SentryEvent = {
   request?: { url?: string | undefined; query_string?: unknown; data?: unknown };
   exception?: { values?: { type?: string; value?: string }[] };
+  extra?: unknown;
+  contexts?: { culture?: unknown };
 };
 
 const EMAIL = /[^\s@"'<>]+@[^\s@"'<>]+\.[a-z]{2,}/gi;
@@ -36,9 +38,13 @@ export function scrubEvent<T extends SentryEvent>(event: T): T {
     delete event.request.query_string;
     delete event.request.data;
   }
+  // What the crashed callback was called with (event details, the clicked button's label).
+  delete event.extra;
+  // Timezone and language.
+  delete event.contexts?.culture;
   for (const ex of event.exception?.values ?? []) {
     // JSON.parse errors quote part of the input.
-    if (ex.type === "SyntaxError") ex.value = "Invalid JSON";
+    if (ex.type?.endsWith("SyntaxError")) ex.value = "Invalid JSON";
     else if (ex.value) ex.value = ex.value.replace(EMAIL, "[email]");
   }
   return event;
